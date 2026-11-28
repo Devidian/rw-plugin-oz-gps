@@ -82,18 +82,20 @@ public class GPSEventUtils {
     public static void onStaticGPSEvent(Player p, String gpsName, Vector3f targetPos) {
         p.sendTextMessage(t().get("tc.gps.static", p).replace("PH_GPS_NAME", gpsName));
         String staticMsgKey = "tc.discord.gps.static.event";
-        if (!s.discordGPSIncludeMarkerName && !s.discordGPSIncludeMarkerPosition) {
+        if (!s.eventIncludeMarkerName && !s.eventIncludeMarkerPosition) {
             staticMsgKey = "tc.discord.gps.static.event.no.details";
-        } else if (!s.discordGPSIncludeMarkerName) {
+        } else if (!s.eventIncludeMarkerName) {
             staticMsgKey = "tc.discord.gps.static.event.pos.only";
-        } else if (!s.discordGPSIncludeMarkerPosition) {
+        } else if (!s.eventIncludeMarkerPosition) {
             staticMsgKey = "tc.discord.gps.static.event.name.only";
         }
 
-        DiscordConnect.sendStaticGPSEventMessage(t().get(staticMsgKey, DiscordConnect.botLang())
-                .replace("PH_PLAYER_NAME", p.getName())
-                .replace("PH_GPS_NAME", gpsName)
-                .replace("PH_GPS_POS", targetPos.toString()));
+        String eventKey = staticMsgKey;
+        s.eventLogs.publish("teleport.static", () -> de.omegazirkel.risingworld.tools.bridge.AuditEvent.create(p,
+                de.omegazirkel.risingworld.tools.bridge.EventMessage.localized(t(), eventKey, java.util.Map.of(
+                        "PH_PLAYER_NAME", p.getName(), "PH_GPS_NAME", gpsName,
+                        "PH_GPS_POS", targetPos.toString())),
+                "teleport.static", "oz-gps", "teleport"));
     }
 
     public static void onPrivateGPSEvent(Player p, String gpsName, Vector3f targetPos) {
@@ -101,53 +103,58 @@ public class GPSEventUtils {
                 t().get("tc.gps.private", p).replace("PH_GPS_NAME", gpsName));
         notifyTeleportObservers(p, MarkerType.PRIVATE);
         String msgKey = "tc.discord.gps.private.event";
-        if (!s.discordGPSIncludeMarkerName && !s.discordGPSIncludeMarkerPosition) {
+        if (!s.eventIncludeMarkerName && !s.eventIncludeMarkerPosition) {
             msgKey = "tc.discord.gps.private.event.no.details";
-        } else if (!s.discordGPSIncludeMarkerName) {
+        } else if (!s.eventIncludeMarkerName) {
             msgKey = "tc.discord.gps.private.event.pos.only";
-        } else if (!s.discordGPSIncludeMarkerPosition) {
+        } else if (!s.eventIncludeMarkerPosition) {
             msgKey = "tc.discord.gps.private.event.name.only";
         }
 
-        DiscordConnect.sendPrivateGPSEventMessage(
-                t().get(msgKey, DiscordConnect.botLang())
-                        .replace("PH_PLAYER_NAME", p.getName())
-                        .replace("PH_GPS_NAME", gpsName)
-                        .replace("PH_GPS_POS", targetPos.toString()));
+        String eventKey = msgKey;
+        s.eventLogs.publish("teleport.private", () -> de.omegazirkel.risingworld.tools.bridge.AuditEvent.create(p,
+                de.omegazirkel.risingworld.tools.bridge.EventMessage.localized(t(), eventKey, java.util.Map.of(
+                        "PH_PLAYER_NAME", p.getName(), "PH_GPS_NAME", gpsName,
+                        "PH_GPS_POS", targetPos.toString())),
+                "teleport.private", "oz-gps", "teleport"));
     }
 
     public static void onGroupGPSEvent(Player p, String gpsName, Vector3f targetPos) {
         p.sendTextMessage(t().get("tc.gps.group", p).replace("PH_GPS_NAME", gpsName));
         notifyTeleportObservers(p, MarkerType.GROUP);
         String groupMsgKey = "tc.discord.gps.group.event";
-        if (!s.discordGPSIncludeMarkerName && !s.discordGPSIncludeMarkerPosition) {
+        if (!s.eventIncludeMarkerName && !s.eventIncludeMarkerPosition) {
             groupMsgKey = "tc.discord.gps.group.event.no.details";
-        } else if (!s.discordGPSIncludeMarkerName) {
+        } else if (!s.eventIncludeMarkerName) {
             groupMsgKey = "tc.discord.gps.group.event.pos.only";
-        } else if (!s.discordGPSIncludeMarkerPosition) {
+        } else if (!s.eventIncludeMarkerPosition) {
             groupMsgKey = "tc.discord.gps.group.event.name.only";
         }
-        DiscordConnect.sendGroupGPSEventMessage(t().get(groupMsgKey, DiscordConnect.botLang())
-                .replace("PH_PLAYER_NAME", p.getName())
-                .replace("PH_GPS_NAME", gpsName)
-                .replace("PH_GPS_POS", targetPos.toString()));
+        String eventKey = groupMsgKey;
+        s.eventLogs.publish("teleport.group", () -> de.omegazirkel.risingworld.tools.bridge.AuditEvent.create(p,
+                de.omegazirkel.risingworld.tools.bridge.EventMessage.localized(t(), eventKey, java.util.Map.of(
+                        "PH_PLAYER_NAME", p.getName(), "PH_GPS_NAME", gpsName,
+                        "PH_GPS_POS", targetPos.toString())),
+                "teleport.group", "oz-gps", "teleport"));
     }
 
     public static void onGlobalGPSEvent(Player p, String gpsName, Vector3f targetPos) {
         p.sendTextMessage(t().get("tc.gps.global", p).replace("PH_GPS_NAME", gpsName));
         notifyTeleportObservers(p, MarkerType.GLOBAL);
         String globalMsgKey = "tc.discord.gps.global.event";
-        if (!s.discordGPSIncludeMarkerName && !s.discordGPSIncludeMarkerPosition) {
+        if (!s.eventIncludeMarkerName && !s.eventIncludeMarkerPosition) {
             globalMsgKey = "tc.discord.gps.global.event.no.details";
-        } else if (!s.discordGPSIncludeMarkerName) {
+        } else if (!s.eventIncludeMarkerName) {
             globalMsgKey = "tc.discord.gps.global.event.pos.only";
-        } else if (!s.discordGPSIncludeMarkerPosition) {
+        } else if (!s.eventIncludeMarkerPosition) {
             globalMsgKey = "tc.discord.gps.global.event.name.only";
         }
-        DiscordConnect.sendGlobalGPSEventMessage(t().get(globalMsgKey, DiscordConnect.botLang())
-                .replace("PH_PLAYER_NAME", p.getName())
-                .replace("PH_GPS_NAME", gpsName)
-                .replace("PH_GPS_POS", targetPos.toString()));
+        String eventKey = globalMsgKey;
+        s.eventLogs.publish("teleport.global", () -> de.omegazirkel.risingworld.tools.bridge.AuditEvent.create(p,
+                de.omegazirkel.risingworld.tools.bridge.EventMessage.localized(t(), eventKey, java.util.Map.of(
+                        "PH_PLAYER_NAME", p.getName(), "PH_GPS_NAME", gpsName,
+                        "PH_GPS_POS", targetPos.toString())),
+                "teleport.global", "oz-gps", "teleport"));
     }
 
     private static void notifyTeleportObservers(Player teleporter, MarkerType type) {

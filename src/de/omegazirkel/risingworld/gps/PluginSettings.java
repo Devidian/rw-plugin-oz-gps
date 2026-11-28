@@ -12,6 +12,7 @@ import java.util.Properties;
 import de.omegazirkel.risingworld.GPS;
 import de.omegazirkel.risingworld.tools.OZLogger;
 import de.omegazirkel.risingworld.tools.settings.AdminSettingsEntry;
+import de.omegazirkel.risingworld.tools.settings.EventLogSettings;
 import de.omegazirkel.risingworld.tools.settings.AdminSettingsType;
 import de.omegazirkel.risingworld.tools.settings.JsonSettingsFile;
 import de.omegazirkel.risingworld.tools.settings.SettingsFileEditor;
@@ -43,17 +44,11 @@ public class PluginSettings {
 	public boolean enableTertiarySpawn = true;
 	public boolean enableQuaternarySpawn = true;
 
-	// Discord Connect settings
-	public long discordStaticGPSChannelId = 0;
-	public long discordPrivateGPSChannelId = 0;
-	public long discordGroupGPSChannelId = 0;
-	public long discordGlobalGPSChannelId = 0;
-	public String discordStaticGPSThreadTopic = "";
-	public String discordPrivateGPSThreadTopic = "";
-	public String discordGroupGPSThreadTopic = "";
-	public String discordGlobalGPSThreadTopic = "";
-	public boolean discordGPSIncludeMarkerPosition = false;
-	public boolean discordGPSIncludeMarkerName = false;
+	public final EventLogSettings eventLogs = new EventLogSettings("teleport.static", "teleport.private", "teleport.group", "teleport.global");
+
+	// Event message details
+	public boolean eventIncludeMarkerPosition = true;
+	public boolean eventIncludeMarkerName = true;
 
 	// Not yet implemented
 	public Integer maxPrivateMarkers = -1;
@@ -127,6 +122,7 @@ public class PluginSettings {
 			JsonSettingsFile.prepareWorldSettings(settingsFile);
 
 			Properties settings = loadSettings(settingsFile);
+			eventLogs.load(settings::getProperty);
 			if (settings.isEmpty()) {
 				logger().warn(
 						"⚠️ No JSON settings files found. Using default values.");
@@ -203,19 +199,11 @@ public class PluginSettings {
 			staticMarkersIgnoreGPSArea = settings.getProperty("staticMarkersIgnoreGPSArea", "true")
 					.contentEquals("true");
 
-			// Discord Connect settings
-			discordStaticGPSChannelId = Long.parseLong(settings.getProperty("discordStaticGPSChannelId", "0"));
-			discordPrivateGPSChannelId = Long.parseLong(settings.getProperty("discordPrivateGPSChannelId", "0"));
-			discordGroupGPSChannelId = Long.parseLong(settings.getProperty("discordGroupGPSChannelId", "0"));
-			discordGlobalGPSChannelId = Long.parseLong(settings.getProperty("discordGlobalGPSChannelId", "0"));
-			discordStaticGPSThreadTopic = settings.getProperty("discordStaticGPSThreadTopic", "");
-			discordPrivateGPSThreadTopic = settings.getProperty("discordPrivateGPSThreadTopic", "");
-			discordGroupGPSThreadTopic = settings.getProperty("discordGroupGPSThreadTopic", "");
-			discordGlobalGPSThreadTopic = settings.getProperty("discordGlobalGPSThreadTopic", "");
-			discordGPSIncludeMarkerPosition = settings.getProperty("discordGPSIncludeMarkerPosition", "true")
-					.contentEquals("true");
-			discordGPSIncludeMarkerName = settings.getProperty("discordGPSIncludeMarkerName", "true")
-					.contentEquals("true");
+			// Existing worlds retain their marker disclosure choices.
+			eventIncludeMarkerPosition = settings.getProperty("eventIncludeMarkerPosition",
+					settings.getProperty("discordGPSIncludeMarkerPosition", "true")).contentEquals("true");
+			eventIncludeMarkerName = settings.getProperty("eventIncludeMarkerName",
+					settings.getProperty("discordGPSIncludeMarkerName", "true")).contentEquals("true");
 
 			logger().info((plugin == null ? "OZGPS" : plugin.getName()) + " Plugin settings loaded");
 			logger().info("Sending welcome message on login is: " + String.valueOf(enableWelcomeMessage));
@@ -230,7 +218,7 @@ public class PluginSettings {
 	}
 
 	public java.util.List<AdminSettingsEntry> adminSettingsEntries() {
-		return java.util.List.of(
+		java.util.List<AdminSettingsEntry> entries = new java.util.ArrayList<>(java.util.List.of(
 				AdminSettingsEntry.group("general", "General", "Welcome and admin override behavior."),
 				entry("sendPluginWelcome", "Welcome message", "Shows a short GPS message when a player joins.",
 						enableWelcomeMessage, "false", AdminSettingsType.BOOLEAN),
@@ -370,33 +358,15 @@ public class PluginSettings {
 				entry("teleportTokenPackage50Price", "Fifty-token package price",
 						"Price for the fifty-token GPS Shop package.", teleportTokenPackage50Price, "900",
 						AdminSettingsType.INTEGER),
-				AdminSettingsEntry.group("discord", "Discord", "Optional Discord event forwarding for GPS events."),
-				entry("discordStaticGPSChannelId", "Static GPS channel",
-						"Discord channel id for static GPS events; 0 uses default behavior.",
-						discordStaticGPSChannelId, "0", AdminSettingsType.STRING),
-				entry("discordPrivateGPSChannelId", "Private GPS channel",
-						"Discord channel id for private GPS events; 0 uses default behavior.",
-						discordPrivateGPSChannelId, "0", AdminSettingsType.STRING),
-				entry("discordGroupGPSChannelId", "Group GPS channel",
-						"Discord channel id for group GPS events; 0 uses default behavior.",
-						discordGroupGPSChannelId, "0", AdminSettingsType.STRING),
-				entry("discordGlobalGPSChannelId", "Global GPS channel",
-						"Discord channel id for global GPS events; 0 uses default behavior.",
-						discordGlobalGPSChannelId, "0", AdminSettingsType.STRING),
-				entry("discordStaticGPSThreadTopic", "Static GPS thread", "Blank uses the plugin display name.",
-						discordStaticGPSThreadTopic, "", AdminSettingsType.STRING),
-				entry("discordPrivateGPSThreadTopic", "Private GPS thread", "Blank uses the plugin display name.",
-						discordPrivateGPSThreadTopic, "", AdminSettingsType.STRING),
-				entry("discordGroupGPSThreadTopic", "Group GPS thread", "Blank uses the plugin display name.",
-						discordGroupGPSThreadTopic, "", AdminSettingsType.STRING),
-				entry("discordGlobalGPSThreadTopic", "Global GPS thread", "Blank uses the plugin display name.",
-						discordGlobalGPSThreadTopic, "", AdminSettingsType.STRING),
-				entry("discordGPSIncludeMarkerPosition", "Include marker position",
-						"Includes marker coordinates in Discord GPS event messages.",
-						discordGPSIncludeMarkerPosition, "true", AdminSettingsType.BOOLEAN),
-				entry("discordGPSIncludeMarkerName", "Include marker name",
-						"Includes marker names in Discord GPS event messages.", discordGPSIncludeMarkerName, "true",
-						AdminSettingsType.BOOLEAN));
+				AdminSettingsEntry.group("events", "Events", "Details included in GPS event messages."),
+				entry("eventIncludeMarkerPosition", "Include marker position",
+						"Includes marker coordinates in GPS event messages.",
+						eventIncludeMarkerPosition, "true", AdminSettingsType.BOOLEAN),
+				entry("eventIncludeMarkerName", "Include marker name",
+						"Includes marker names in GPS event messages.",
+						eventIncludeMarkerName, "true", AdminSettingsType.BOOLEAN)));
+		entries.addAll(eventLogs.entries(settingsPath()));
+		return entries;
 	}
 
 	private AdminSettingsEntry entry(String key, String label, String description, Object value, String defaultValue,

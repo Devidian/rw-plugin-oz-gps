@@ -140,10 +140,18 @@ its backup remains supported. Updating the package does not delete old files
 already present on the server. Use `mvn clean package` for a fresh local
 package; ZIP assembly also excludes stale legacy settings and translations.
 
-## Discord event threads
-
-Existing Discord event channel IDs remain in effect. Each route also accepts an optional thread topic: `discordStaticGPSThreadTopic`, `discordPrivateGPSThreadTopic`, `discordGroupGPSThreadTopic`, and `discordGlobalGPSThreadTopic` for the corresponding GPS routes. Leave a topic blank to use the plugin display name from `plugin.yml`. Matching topics in the same parent channel share one thread. Topic routing requires compatible OZ Tools and Discord Connect with the bot enabled; an older Discord Connect logs a failure and does not send the event to the parent channel. Install OZ Tools, then Discord Connect, then this plugin.
-
 ## Backlog update (2026-10-15)
 
 Twelve new location marker motifs are available in modern and classic themes for private, group, and global markers. Their 512×512 transparent PNG assets follow the shared `docs/icons/icon-styles.md` GPS marker substyles; semantic definitions are recorded in `docs/icons/definitions.yaml` at the workspace root.
+
+## OZ Events integration
+
+Each event code has an `eventLogs.<code>.enabled` world setting and an administrator setting. Missing values default to enabled. The switches only control event reporting.
+
+Event reports use the optional OZ Events provider. Install OZ Tools 0.31.0 or later before installing this plugin.
+Gameplay continues when OZ Events is absent. Legacy Discord event channel and thread settings in existing world settings files are ignored. Configure the event language, retention and
+optional Discord forwarding in OZ Events. Forwarding is disabled by default and
+legacy settings do not enable it. Discord Connect 0.25.2 or later provides the optional threaded transport.
+
+Existing GPS marker-name and marker-position disclosure choices are preserved when
+loading older world settings. The corresponding settings now appear under Events.

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## [0.14.0] - 2026-11-28 | OZ Events integration
+
+- GPS teleport events are available through OZ Events with per-event controls. Existing marker-name and marker-position disclosure settings are preserved. Previous Discord event channel settings are ignored.
+- Requires OZ Tools 0.31.0 or later. OZ Events is optional.
+
 ## [0.13.2] - 2026-11-27 | OZ GPS marker purchase recovery
 
 - Paid marker creation records each purchase before contacting Wallet. A confirmed failed marker write reverses the confirmed charge. Uncertain charges and refunds stay available for review.

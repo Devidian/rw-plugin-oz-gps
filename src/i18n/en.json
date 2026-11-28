@@ -342,6 +342,24 @@
       }
     },
     "setting": {
+      "eventlogs": {
+        "label": "Event logs",
+        "desc": "Select events sent to OZ Events.",
+        "teleport": {
+          "static": {
+            "label": "Static marker teleport"
+          },
+          "private": {
+            "label": "Private marker teleport"
+          },
+          "group": {
+            "label": "Group marker teleport"
+          },
+          "global": {
+            "label": "Global marker teleport"
+          }
+        }
+      },
       "discordstaticgpsthreadtopic": {"label": "Static GPS events thread", "desc": "Blank uses the plugin display name. The same channel and thread name reuse one thread."},
       "discordprivategpsthreadtopic": {"label": "Private GPS events thread", "desc": "Blank uses the plugin display name. The same channel and thread name reuse one thread."},
       "discordgroupgpsthreadtopic": {"label": "Group GPS events thread", "desc": "Blank uses the plugin display name. The same channel and thread name reuse one thread."},
@@ -366,12 +384,12 @@
         "desc": "Discord channel id for global GPS events; 0 uses default behavior.",
         "label": "Global GPS channel"
       },
-      "discordgpsincludemarkername": {
-        "desc": "Includes marker names in Discord GPS event messages.",
+      "eventincludemarkername": {
+        "desc": "Includes marker names in GPS event messages.",
         "label": "Include marker name"
       },
-      "discordgpsincludemarkerposition": {
-        "desc": "Includes marker coordinates in Discord GPS event messages.",
+      "eventincludemarkerposition": {
+        "desc": "Includes marker coordinates in GPS event messages.",
         "label": "Include marker position"
       },
       "discordgroupgpschannelid": {
@@ -386,9 +404,9 @@
         "desc": "Discord channel id for static GPS events; 0 uses default behavior.",
         "label": "Static GPS channel"
       },
-      "discord": {
-        "desc": "Optional Discord event forwarding for GPS events.",
-        "label": "Discord"
+      "events": {
+        "desc": "Details included in GPS event messages.",
+        "label": "Events"
       },
       "enablebackport": {
         "desc": "Enables teleporting back to the position before the last GPS teleport.",

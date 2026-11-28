@@ -1,6 +1,8 @@
 {
   "general": {
     "sendPluginWelcome": false,
+    "eventIncludeMarkerPosition": true,
+    "eventIncludeMarkerName": true,
     "minimumPlaytimeMinutes": 15,
     "maxPrivateMarkers": -1,
     "maxGroupMarkers": -1,
@@ -37,18 +39,6 @@
   "expose": {
     "globalMarkers": true
   },
-  "discord": {
-    "staticGPSChannelId": 0,
-    "privateGPSChannelId": 0,
-    "groupGPSChannelId": 0,
-    "globalGPSChannelId": 0,
-    "staticGPSThreadTopic": "",
-    "privateGPSThreadTopic": "",
-    "groupGPSThreadTopic": "",
-    "globalGPSThreadTopic": "",
-    "gPSIncludeMarkerPosition": true,
-    "gPSIncludeMarkerName": true
-  },
   "useMarker": {
     "staticMarkerCooldownSeconds": 10,
     "privateMarkerCooldownSeconds": 60,
@@ -72,5 +62,21 @@
     "privateMarkers": false,
     "groupMarkers": false,
     "globalMarkers": false
+  },
+  "eventLogs": {
+    "teleport": {
+      "static": {
+        "enabled": true
+      },
+      "private": {
+        "enabled": true
+      },
+      "group": {
+        "enabled": true
+      },
+      "global": {
+        "enabled": true
+      }
+    }
   }
 }

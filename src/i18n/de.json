@@ -342,6 +342,24 @@
       }
     },
     "setting": {
+      "eventlogs": {
+        "label": "Ereignisprotokolle",
+        "desc": "Ereignisse auswählen, die an OZ Events gesendet werden.",
+        "teleport": {
+          "static": {
+            "label": "Teleport zu statischem Marker"
+          },
+          "private": {
+            "label": "Teleport zu privatem Marker"
+          },
+          "group": {
+            "label": "Teleport zu Gruppenmarker"
+          },
+          "global": {
+            "label": "Teleport zu globalem Marker"
+          }
+        }
+      },
       "discordstaticgpsthreadtopic": {"label": "Statische GPS-Ereignisse-Thread", "desc": "Leer verwendet den Plugin-Namen. Gleicher Kanal und Thread-Titel nutzen denselben Thread."},
       "discordprivategpsthreadtopic": {"label": "Private GPS-Ereignisse-Thread", "desc": "Leer verwendet den Plugin-Namen. Gleicher Kanal und Thread-Titel nutzen denselben Thread."},
       "discordgroupgpsthreadtopic": {"label": "Gruppen-GPS-Ereignisse-Thread", "desc": "Leer verwendet den Plugin-Namen. Gleicher Kanal und Thread-Titel nutzen denselben Thread."},
@@ -366,12 +384,12 @@
         "desc": "Discord-Kanal-ID für globale GPS-Ereignisse; 0 verwendet Standardverhalten.",
         "label": "Globaler GPS-Kanal"
       },
-      "discordgpsincludemarkername": {
-        "desc": "Fügt Markernamen in Discord-GPS-Ereignismeldungen ein.",
+      "eventincludemarkername": {
+        "desc": "Fügt Markernamen in GPS-Ereignismeldungen ein.",
         "label": "Markername einschließen"
       },
-      "discordgpsincludemarkerposition": {
-        "desc": "Fügt Markerkoordinaten in Discord-GPS-Ereignismeldungen ein.",
+      "eventincludemarkerposition": {
+        "desc": "Fügt Markerkoordinaten in GPS-Ereignismeldungen ein.",
         "label": "Markerposition einschließen"
       },
       "discordgroupgpschannelid": {
@@ -386,9 +404,9 @@
         "desc": "Discord-Kanal-ID für statische GPS-Ereignisse; 0 verwendet Standardverhalten.",
         "label": "Statischer GPS-Kanal"
       },
-      "discord": {
-        "desc": "Optionale Discord-Weiterleitung für GPS-Ereignisse.",
-        "label": "Discord-Weiterleitung"
+      "events": {
+        "desc": "Details in GPS-Ereignismeldungen.",
+        "label": "Ereignisse"
       },
       "enablebackport": {
         "desc": "Aktiviert das Zurückteleportieren zur Position vor dem letzten GPS-Teleport.",
