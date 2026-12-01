@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+## [0.14.1] - 2026-12-01 | Rising World 0.9.4
+
+- Update the provided Rising World Plugin API to 0.9.4.
+
+
 ## [0.14.0] - 2026-11-28 | OZ Events integration
 
 - GPS teleport events are available through OZ Events with per-event controls. Existing marker-name and marker-position disclosure settings are preserved. Previous Discord event channel settings are ignored.
