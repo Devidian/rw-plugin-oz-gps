@@ -1,6 +1,6 @@
 # OmegaZirkel GPS Plugin for Rising World
 
-**Build baseline:** JDK 25 (`--release 25`) and the bundled Rising World PluginAPI 0.9.3.2 JAR.
+**Build baseline:** JDK 25 (`--release 25`) and the bundled Rising World PluginAPI 0.9.4 JAR.
 
 The local `erasePlayerData(int playerDbId)` API removes private markers and anonymizes the creator ID of retained group/global markers, GPS areas, and shared server pins. It is intended for the coordinated player-erasure workflow and is not exposed as an independent player action.
 
