@@ -148,7 +148,7 @@ Twelve new location marker motifs are available in modern and classic themes for
 
 Each event code has an `eventLogs.<code>.enabled` world setting and an administrator setting. Missing values default to enabled. The switches only control event reporting.
 
-Event reports use the optional OZ Events provider. Install OZ Tools 0.31.0 or later before installing this plugin.
+Event reports use the optional OZ Events provider. Install OZ Tools 0.31.3 or later before installing this plugin.
 Gameplay continues when OZ Events is absent. Legacy Discord event channel and thread settings in existing world settings files are ignored. Configure the event language, retention and
 optional Discord forwarding in OZ Events. Forwarding is disabled by default and
 legacy settings do not enable it. Discord Connect 0.25.2 or later provides the optional threaded transport.

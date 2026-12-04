@@ -102,6 +102,7 @@ public class SelectMarkerIconPanel extends OZUIElement {
 
         for (String key : keys) {
             MarkerIconButton iconBtn = new MarkerIconButton(uiPlayer, key);
+            iconBtn.setTextTooltip(t().get("gps.tooltip.icon." + key, uiPlayer));
 
             if (key.equals(selectedKey)) {
                 iconBtn.setSelected(true);

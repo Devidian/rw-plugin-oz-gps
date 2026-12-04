@@ -563,7 +563,10 @@ public class GPSGridOverlay extends OZUIElement {
         markerIcon.setPosition(5 * scaleFactor, 5 * scaleFactor, false);
         markerIcon.style.backgroundImage.set(icon);
         markerIcon.setClickable(teleportAction != null);
-        if (teleportAction != null) markerIcon.setClickAction(event -> teleportAction.onCall(true));
+        if (teleportAction != null) {
+            markerIcon.setTextTooltip(t().get(serverWarpTab ? "gps.tooltip.connect" : "tc.btn.teleport", player));
+            markerIcon.setClickAction(event -> teleportAction.onCall(true));
+        }
         card.addChild(markerIcon);
 
         // marker edit/delete actions
@@ -582,6 +585,7 @@ public class GPSGridOverlay extends OZUIElement {
             editButton.style.paddingLeft.set(5);
             editButton.style.paddingRight.set(5);
             editButton.setSurfaceIcon(AssetManager.getIcon(player, "gps-marker-edit"));
+            editButton.setTextTooltip(t().get("tc.btn.edit", player));
             card.addChild(editButton);
         }
         if (onDelete != null) {
@@ -599,6 +603,7 @@ public class GPSGridOverlay extends OZUIElement {
             deleteButton.style.paddingLeft.set(5);
             deleteButton.style.paddingRight.set(5);
             deleteButton.setSurfaceIcon(AssetManager.getIcon(player, "gps-marker-delete"));
+            deleteButton.setTextTooltip(t().get("gps.tooltip.delete", player));
             card.addChild(deleteButton);
         }
 
@@ -727,6 +732,7 @@ public class GPSGridOverlay extends OZUIElement {
         addIcon.setPosition(5 * scaleFactor, 5 * scaleFactor, false);
         addIcon.style.backgroundImage.set(AssetManager.getIcon(player, iconKey));
         addIcon.setClickable(true);
+        addIcon.setTextTooltip(labelText.lines().findFirst().orElse(labelText));
         addIcon.setClickAction(event -> {
             onCreateNewMarker.onCall(true);
         });
@@ -746,6 +752,8 @@ public class GPSGridOverlay extends OZUIElement {
 
     private UIElement setupCloseTab(Player player) {
         OZUIElement tab = new OZUIElement();
+        String closeText = t().get("tc.btn.close", player);
+        tab.setTextTooltip(closeText);
         tab.setSize(16.66f, 100, true);
         tab.setBackgroundColor(0.1f, 0.1f, 0.1f, 0.6f);
         tab.setPivot(Pivot.UpperLeft);
@@ -762,7 +770,7 @@ public class GPSGridOverlay extends OZUIElement {
         icon.style.backgroundImageScaleMode.set(ScaleMode.ScaleToFit);
         tab.addChild(icon);
         // label
-        UILabel label = new UILabel(t().get("tc.btn.close", player));
+        UILabel label = new UILabel(closeText);
         label.setSize(100, 25, true);
         label.setFontSize(14);
         label.setPivot(Pivot.LowerLeft);

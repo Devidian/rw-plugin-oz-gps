@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## [0.14.2] - 2026-12-04 | Localized action tooltips
+
+- Add German and English tooltips for marker and server-pin actions, close controls and all icon choices.
+
 ## [0.14.1] - 2026-12-01 | Rising World 0.9.4
 
 - Update the provided Rising World Plugin API to 0.9.4.
