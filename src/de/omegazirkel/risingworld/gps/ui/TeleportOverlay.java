@@ -32,9 +32,7 @@ import net.risingworld.api.ui.style.Wrap;
 public class TeleportOverlay extends OZUIElement {
 
     // private static final PluginSettings s = PluginSettings.getInstance();
-    private static final float GOLD_R = 0.95f;
-    private static final float GOLD_G = 0.75f;
-    private static final float GOLD_B = 0.25f;
+
 
     Callback<Boolean> onTeleportConfirm = null;
     Callback<Boolean> onMarkerChanged = null;
@@ -56,7 +54,7 @@ public class TeleportOverlay extends OZUIElement {
             Callback<Boolean> onMarkerChanged) {
         setPivot(Pivot.UpperLeft);
         setSize(100, 100, true);
-        this.setBackgroundColor(0, 0, 0, 0.4f);
+        this.setBackgroundColor(GPSTheme.color("gps.backdrop", 0x00000066));
         this.onTeleportConfirm = onTeleportConfirm;
         this.onMarkerChanged = onMarkerChanged;
         this.marker = marker;
@@ -73,8 +71,8 @@ public class TeleportOverlay extends OZUIElement {
         actionsPanel.setSize(hasMarkerActions ? 28 : 25, hasMarkerActions ? 32 : 25, true);
         actionsPanel.setPivot(Pivot.MiddleCenter);
         actionsPanel.setPosition(50, 50, true);
-        actionsPanel.setBackgroundColor(0, 0, 0, 0.86f);
-        actionsPanel.setBorderColor(GOLD_R, GOLD_G, GOLD_B, 0.6f);
+        actionsPanel.setBackgroundColor(GPSTheme.color("gps.panel", 0x000000DB));
+        actionsPanel.setBorderColor(GPSTheme.color("gps.panelBorder", 0xF2BF3F99));
         actionsPanel.setBorder(1);
         actionsPanel.setBorderEdgeRadius(6, false);
 
@@ -84,6 +82,8 @@ public class TeleportOverlay extends OZUIElement {
 
         UILabel title = new UILabel(
                 t().get("tc.label.marker.title", player).replace("PH_MARKER_NAME", marker.getName()));
+
+        title.setFontColor(GPSTheme.color("gps.text", 0xFFFFFFFF));
         title.setSize(100, 10, true);
         title.setFont(Font.DefaultBold);
         title.setFontSize(17);
@@ -96,13 +96,15 @@ public class TeleportOverlay extends OZUIElement {
         body.setSize(90, hasMarkerActions ? 42 : 50, true);
         body.setPivot(Pivot.UpperLeft);
         body.setPosition(5, 24, true);
-        body.setBackgroundColor(0.08f, 0.08f, 0.08f, 0.55f);
+        body.setBackgroundColor(GPSTheme.color("gps.body", 0x1414148C));
         body.setBorder(1);
-        body.setBorderColor(GOLD_R, GOLD_G, GOLD_B, 0.48f);
+        body.setBorderColor(GPSTheme.color("gps.bodyBorder", 0xF2BF3F7A));
         body.setBorderEdgeRadius(4, false);
         actionsPanel.addChild(body);
 
         UILabel markerName = new UILabel(marker.getName());
+
+        markerName.setFontColor(GPSTheme.color("gps.text", 0xFFFFFFFF));
         markerName.setSize(90, 28, true);
         markerName.setPivot(Pivot.UpperLeft);
         markerName.setPosition(5, 8, true);
@@ -113,6 +115,7 @@ public class TeleportOverlay extends OZUIElement {
         body.addChild(markerName);
 
         cooldownLabel = new UILabel("");
+        cooldownLabel.setFontColor(GPSTheme.color("gps.text", 0xFFFFFFFF));
         cooldownLabel.setSize(90, 18, true);
         cooldownLabel.setPivot(Pivot.LowerLeft);
         cooldownLabel.setPosition(5, 94, true);
@@ -123,6 +126,8 @@ public class TeleportOverlay extends OZUIElement {
         body.addChild(cooldownLabel);
 
         UILabel costLabel = new UILabel(costText(player));
+
+        costLabel.setFontColor(GPSTheme.color("gps.text", 0xFFFFFFFF));
         costLabel.setSize(90, 16, true);
         costLabel.setPivot(Pivot.LowerLeft);
         costLabel.setPosition(5, 78, true);
@@ -267,7 +272,7 @@ public class TeleportOverlay extends OZUIElement {
                     .replace("PH_REMAINING_MINUTES", String.valueOf(GPSAccessPolicy.remainingMinutes(player))));
             teleportButton.setText(t().get("tc.btn.teleport.locked", player));
             teleportButton.setClickable(false);
-            teleportButton.setBackgroundColor(0x333333AA);
+            teleportButton.setBackgroundColor(GPSTheme.color("gps.teleportDisabled", 0x333333AA));
             return;
         }
 
@@ -280,7 +285,7 @@ public class TeleportOverlay extends OZUIElement {
                     .replace("PH_MARKER_TYPE", t().get(TeleportCooldowns.displayTypeKey(marker.getType()), player)));
             teleportButton.setText(t().get("tc.btn.teleport.cooldown", player).replace("PH_SECONDS", secondsText));
             teleportButton.setClickable(false);
-            teleportButton.setBackgroundColor(0x333333AA);
+            teleportButton.setBackgroundColor(GPSTheme.color("gps.teleportDisabled", 0x333333AA));
             return;
         }
 
@@ -294,7 +299,7 @@ public class TeleportOverlay extends OZUIElement {
         }
         teleportButton.setText(t().get("tc.btn.teleport", player));
         teleportButton.setClickable(true);
-        teleportButton.setBackgroundColor(0x208A28FF);
+        teleportButton.setBackgroundColor(GPSTheme.color("gps.teleportReady", 0x208A28FF));
     }
 
     private void deleteMarker(Player player) {

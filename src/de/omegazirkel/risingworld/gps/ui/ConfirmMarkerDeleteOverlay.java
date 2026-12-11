@@ -22,9 +22,7 @@ import net.risingworld.api.ui.style.Unit;
 import net.risingworld.api.ui.style.Wrap;
 
 public class ConfirmMarkerDeleteOverlay extends OZUIElement {
-    private static final float GOLD_R = 0.95f;
-    private static final float GOLD_G = 0.75f;
-    private static final float GOLD_B = 0.25f;
+
 
     private static I18n t() {
         return I18n.getInstance(GPS.name);
@@ -35,20 +33,22 @@ public class ConfirmMarkerDeleteOverlay extends OZUIElement {
         setPivot(Pivot.UpperLeft);
         setPosition(0, 0, true);
         setSize(100, 100, true);
-        setBackgroundColor(0, 0, 0, 0.45f);
+        setBackgroundColor(GPSTheme.color("gps.deleteBackdrop", 0x00000072));
         setClickable(true);
 
         UIElement panel = new UIElement();
         panel.setSize(34, 24, true);
         panel.setPivot(Pivot.MiddleCenter);
         panel.setPosition(50, 50, true);
-        panel.setBackgroundColor(0, 0, 0, 0.9f);
+        panel.setBackgroundColor(GPSTheme.color("gps.deletePanel", 0x000000E5));
         panel.setBorder(2);
-        panel.setBorderColor(GOLD_R, GOLD_G, GOLD_B, 0.62f);
+        panel.setBorderColor(GPSTheme.color("gps.deletePanelBorder", 0xF2BF3F9E));
         panel.setBorderEdgeRadius(6, false);
         addChild(panel);
 
         UILabel title = new UILabel(t().get("tc.confirm.marker.delete.title", player));
+
+        title.setFontColor(GPSTheme.color("gps.text", 0xFFFFFFFF));
         title.setSize(90, 18, true);
         title.setPivot(Pivot.UpperLeft);
         title.setPosition(5, 7, true);
@@ -59,6 +59,8 @@ public class ConfirmMarkerDeleteOverlay extends OZUIElement {
 
         UILabel message = new UILabel(t().get("tc.confirm.marker.delete.text", player)
                 .replace("PH_MARKER_NAME", marker.getName()));
+
+        message.setFontColor(GPSTheme.color("gps.text", 0xFFFFFFFF));
         message.setSize(90, 34, true);
         message.setPivot(Pivot.UpperLeft);
         message.setPosition(5, 28, true);

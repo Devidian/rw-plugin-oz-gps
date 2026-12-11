@@ -13,9 +13,6 @@ import net.risingworld.api.ui.style.TextAnchor;
 
 public class SetMarkerNamePanel extends OZUIElement {
 
-    private static final float GOLD_R = 0.95f;
-    private static final float GOLD_G = 0.75f;
-    private static final float GOLD_B = 0.25f;
 
     private static I18n t() {
         return I18n.getInstance(GPS.name);
@@ -33,8 +30,8 @@ public class SetMarkerNamePanel extends OZUIElement {
         this.setSize(25, 10, true);
         this.setPivot(Pivot.UpperCenter);
         this.setPosition(67, 15, true);
-        this.setBackgroundColor(0, 0, 0, 0.86f);
-        this.setBorderColor(GOLD_R, GOLD_G, GOLD_B, 0.6f);
+        this.setBackgroundColor(GPSTheme.color("gps.panel", 0x000000DB));
+        this.setBorderColor(GPSTheme.color("gps.panelBorder", 0xF2BF3F99));
         this.setBorder(1);
         this.setBorderEdgeRadius(6, false);
         this.style.paddingBottom.set(5);
@@ -49,6 +46,7 @@ public class SetMarkerNamePanel extends OZUIElement {
 
     private void setupTitle() {
         UILabel title = new UILabel(t().get("tc.label.marker.name", uiPlayer));
+        title.setFontColor(GPSTheme.color("gps.text", 0xFFFFFFFF));
         title.setSize(90, 10, true);
         title.setFontSize(17);
         title.setTextAlign(TextAnchor.MiddleCenter);
@@ -64,9 +62,9 @@ public class SetMarkerNamePanel extends OZUIElement {
         input.setReadOnly(false);
         input.setPivot(Pivot.LowerLeft);
         input.setPosition(5, 95, true);
-        input.setBackgroundColor(0.02f, 0.02f, 0.02f, 0.78f);
+        input.setBackgroundColor(GPSTheme.color("gps.input", 0x050505C6));
         input.setBorder(1);
-        input.setBorderColor(GOLD_R, GOLD_G, GOLD_B, 0.46f);
+        input.setBorderColor(GPSTheme.color("gps.inputBorder", 0xF2BF3F75));
         input.setBorderEdgeRadius(4, false);
 
         this.addChild(input);

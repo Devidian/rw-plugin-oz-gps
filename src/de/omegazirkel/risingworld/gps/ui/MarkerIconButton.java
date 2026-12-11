@@ -12,17 +12,14 @@ import net.risingworld.api.ui.style.Unit;
 
 public class MarkerIconButton extends OZUIElement {
 
-    private static final float GOLD_R = 0.95f;
-    private static final float GOLD_G = 0.75f;
-    private static final float GOLD_B = 0.25f;
 
     public MarkerIconButton(Player player, String iconKey) {
         super();
         this.setClickable(true);
         this.setBorder(1);
-        this.setHoverBackgroundColor(0x611F1AF2);
-        this.setBackgroundColor(0.14f, 0.13f, 0.12f, 0.92f);
-        this.setBorderColor(GOLD_R, GOLD_G, GOLD_B, 0.26f);
+        this.setHoverBackgroundColor(GPSTheme.color("gps.cardHover", 0x611F1AF2));
+        this.setBackgroundColor(GPSTheme.color("gps.card", 0x23211EEA));
+        this.setBorderColor(GPSTheme.color("gps.cardBorder", 0xF2BF3F42));
         this.setBorderEdgeRadius(6, false);
         this.setPivot(Pivot.UpperLeft);
         this.style.display.set(DisplayStyle.Flex);
@@ -41,11 +38,11 @@ public class MarkerIconButton extends OZUIElement {
 
     public void setSelected(Boolean selected) {
         if (selected) {
-            this.setBackgroundColor(0.19f, 0.10f, 0.03f, 0.92f);
-            this.setBorderColor(1.0f, 0.48f, 0.12f, 0.86f);
+            this.setBackgroundColor(GPSTheme.color("gps.selectedCard", 0x301907EA));
+            this.setBorderColor(GPSTheme.color("gps.selectedCardBorder", 0xFF7A1EDB));
         } else {
-            this.setBackgroundColor(0.14f, 0.13f, 0.12f, 0.92f);
-            this.setBorderColor(GOLD_R, GOLD_G, GOLD_B, 0.26f);
+            this.setBackgroundColor(GPSTheme.color("gps.card", 0x23211EEA));
+            this.setBorderColor(GPSTheme.color("gps.cardBorder", 0xF2BF3F42));
         }
     }
 

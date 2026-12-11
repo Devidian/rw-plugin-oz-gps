@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+## [0.14.3] - 2026-12-11 | OZ UI theme support
+
+- Apply the active OZ Tools UI theme to GPS marker, teleport and server-pin interfaces. Older Tools versions retain the previous colors.
+
 ## [0.14.2] - 2026-12-04 | Localized action tooltips
 
 - Add German and English tooltips for marker and server-pin actions, close controls and all icon choices.

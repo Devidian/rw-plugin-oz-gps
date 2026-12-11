@@ -24,7 +24,7 @@ import net.risingworld.api.ui.style.Unit;
 
 /** Admin-only editor for a server pin. It intentionally shares the flex action footer with marker dialogs. */
 public class ServerPinOverlay extends OZUIElement {
-    private static final float GOLD_R = .95f, GOLD_G = .75f, GOLD_B = .25f;
+
     private final ServerPin existingPin;
     private final Callback<ServerPin> onSaved;
     private final SelectMarkerIconPanel iconSelection;
@@ -40,7 +40,7 @@ public class ServerPinOverlay extends OZUIElement {
         setClickable(false);
         setPivot(Pivot.UpperLeft);
         setSize(100, 100, true);
-        setBackgroundColor(0, 0, 0, .4f);
+        setBackgroundColor(GPSTheme.color("gps.backdrop", 0x00000066));
         iconSelection = new SelectMarkerIconPanel(player, existingPin == null ? "marker-server-1" : existingPin.getIcon(), PluginGUI.serverPinKeys);
         addChild(iconSelection);
         addChild(detailsPanel(player));
@@ -52,8 +52,8 @@ public class ServerPinOverlay extends OZUIElement {
         panel.setSize(24, 31, true);
         panel.setPivot(Pivot.UpperCenter);
         panel.setPosition(68, 22, true);
-        panel.setBackgroundColor(0, 0, 0, .86f);
-        panel.setBorderColor(GOLD_R, GOLD_G, GOLD_B, .6f);
+        panel.setBackgroundColor(GPSTheme.color("gps.panel", 0x000000DB));
+        panel.setBorderColor(GPSTheme.color("gps.panelBorder", 0xF2BF3F99));
         panel.setBorder(1);
         panel.setBorderEdgeRadius(6, false);
         panel.style.paddingBottom.set(5); panel.style.paddingTop.set(5); panel.style.paddingLeft.set(5); panel.style.paddingRight.set(5);
@@ -65,19 +65,20 @@ public class ServerPinOverlay extends OZUIElement {
 
     private void addField(UIElement panel, Player player, String labelKey, String value, int top, Callback<UITextField> result) {
         UILabel label = new UILabel(t().get(labelKey, player));
+        label.setFontColor(GPSTheme.color("gps.text", 0xFFFFFFFF));
         label.setSize(90, 12, true); label.setFontSize(15); label.setFont(Font.DefaultBold);
         label.setTextAlign(TextAnchor.MiddleLeft); label.setPivot(Pivot.UpperLeft); label.setPosition(5, top, true);
         panel.addChild(label);
         UITextField input = new UITextField(value);
         input.setSize(90, 20, true); input.setReadOnly(false); input.setPivot(Pivot.UpperLeft); input.setPosition(5, top + 10, true);
-        input.setBackgroundColor(.02f, .02f, .02f, .78f); input.setBorder(1); input.setBorderColor(GOLD_R, GOLD_G, GOLD_B, .46f); input.setBorderEdgeRadius(4, false);
+        input.setBackgroundColor(GPSTheme.color("gps.input", 0x050505C6)); input.setBorder(1); input.setBorderColor(GPSTheme.color("gps.inputBorder", 0xF2BF3F75)); input.setBorderEdgeRadius(4, false);
         panel.addChild(input); result.onCall(input);
     }
 
     private UIElement actionsPanel(Player player) {
         OZUIElement panel = new OZUIElement();
         panel.setSize(24, 7, true); panel.setPivot(Pivot.UpperCenter); panel.setPosition(68, 55, true);
-        panel.setBackgroundColor(0, 0, 0, .86f); panel.setBorderColor(GOLD_R, GOLD_G, GOLD_B, .6f); panel.setBorder(1); panel.setBorderEdgeRadius(6, false);
+        panel.setBackgroundColor(GPSTheme.color("gps.panel", 0x000000DB)); panel.setBorderColor(GPSTheme.color("gps.panelBorder", 0xF2BF3F99)); panel.setBorder(1); panel.setBorderEdgeRadius(6, false);
         panel.style.display.set(DisplayStyle.Flex); panel.style.flexDirection.set(FlexDirection.Row); panel.style.justifyContent.set(Justify.Center); panel.style.alignItems.set(Align.Center);
         panel.addChild(actionButton(AdvancedButtonFactory.ok(t().get("tc.btn.save", player), event -> save(player))));
         panel.addChild(actionButton(AdvancedButtonFactory.cancel(t().get("tc.btn.cancel", player), event -> close(event.getPlayer()))));

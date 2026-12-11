@@ -47,12 +47,7 @@ import net.risingworld.api.utils.Vector3f;
 public class GPSGridOverlay extends OZUIElement {
 
     private static final PluginSettings s = PluginSettings.getInstance();
-    private static final float PANEL_ALPHA = 0.86f;
-    private static final float BODY_ALPHA = 0.55f;
-    private static final float CARD_ALPHA = 0.92f;
-    private static final float GOLD_R = 0.95f;
-    private static final float GOLD_G = 0.75f;
-    private static final float GOLD_B = 0.25f;
+
 
     private static I18n t() {
         return I18n.getInstance(GPS.name);
@@ -81,7 +76,7 @@ public class GPSGridOverlay extends OZUIElement {
         }
         setPivot(Pivot.UpperLeft);
         setSize(100, 100, true);
-        setBackgroundColor(0, 0, 0, 0.4f);
+        setBackgroundColor(GPSTheme.color("gps.backdrop", 0x00000066));
 
         setupMainView(player);
         refreshGrid(player);
@@ -94,8 +89,8 @@ public class GPSGridOverlay extends OZUIElement {
         mainViewPanel.setSize(75, 75, true);
         mainViewPanel.setPivot(Pivot.MiddleCenter);
         mainViewPanel.setPosition(50, 50, true);
-        mainViewPanel.setBackgroundColor(0, 0, 0, PANEL_ALPHA);
-        mainViewPanel.setBorderColor(GOLD_R, GOLD_G, GOLD_B, 0.6f);
+        mainViewPanel.setBackgroundColor(GPSTheme.color("gps.panel", 0x000000DB));
+        mainViewPanel.setBorderColor(GPSTheme.color("gps.panelBorder", 0xF2BF3F99));
         mainViewPanel.setBorder(3);
         mainViewPanel.setBorderEdgeRadius(6, false);
         mainViewPanel.addChild(setupTabSelectionHeader(player));
@@ -150,9 +145,9 @@ public class GPSGridOverlay extends OZUIElement {
         tab.setSize(16.66f, 100, true);
         tab.setPivot(Pivot.UpperLeft);
         if (!serverWarpTab && type == currentMarkerType) {
-            tab.setBackgroundColor(0.2f, 0.6f, 1.0f, 0.8f);
+            tab.setBackgroundColor(GPSTheme.color("gps.tabActive", 0x3399FFCC));
         } else {
-            tab.setBackgroundColor(0.1f, 0.1f, 0.1f, 0.6f);
+            tab.setBackgroundColor(GPSTheme.color("gps.tabInactive", 0x19191999));
         }
         tab.setClickable(true);
         tab.setClickAction(event -> {
@@ -184,6 +179,7 @@ public class GPSGridOverlay extends OZUIElement {
         tab.addChild(icon);
         // label
         UILabel label = new UILabel(t().get(labelKey, player));
+        label.setFontColor(GPSTheme.color("gps.text", 0xFFFFFFFF));
         label.setSize(100, 25, true);
         label.setFontSize(14);
         label.setPivot(Pivot.LowerLeft);
@@ -196,7 +192,8 @@ public class GPSGridOverlay extends OZUIElement {
     private OZUIElement createServerWarpTab(Player player) {
         OZUIElement tab = new OZUIElement();
         tab.setSize(16.66f, 100, true); tab.setPivot(Pivot.UpperLeft);
-        tab.setBackgroundColor(serverWarpTab ? .2f : .1f, serverWarpTab ? .6f : .1f, serverWarpTab ? 1f : .1f, serverWarpTab ? .8f : .6f);
+        tab.setBackgroundColor(serverWarpTab ? GPSTheme.color("gps.tabActive", 0x3399FFCC)
+                : GPSTheme.color("gps.tabInactive", 0x19191999));
         tab.setClickable(true);
         tab.setClickAction(event -> { serverWarpTab = true; refreshHeader(player); refreshGrid(player); refreshCooldownStatus(player); });
         OZUIElement icon = new OZUIElement();
@@ -204,6 +201,7 @@ public class GPSGridOverlay extends OZUIElement {
         icon.style.backgroundImage.set(AssetManager.getIcon(player, "menu-server-warp")); icon.style.backgroundImageScaleMode.set(ScaleMode.ScaleToFit);
         tab.addChild(icon);
         UILabel label = new UILabel(t().get("tc.menu.server.warp", player));
+        label.setFontColor(GPSTheme.color("gps.text", 0xFFFFFFFF));
         label.setSize(100, 25, true); label.setFontSize(14); label.setPivot(Pivot.LowerLeft); label.setPosition(0, 100, true); label.setTextAlign(TextAnchor.MiddleCenter);
         tab.addChild(label);
         return tab;
@@ -214,8 +212,8 @@ public class GPSGridOverlay extends OZUIElement {
         gridScrollView.setSize(100, 84, true);
         gridScrollView.setPivot(Pivot.UpperLeft);
         gridScrollView.setPosition(0, 10, true);
-        gridScrollView.setBackgroundColor(0.08f, 0.08f, 0.08f, BODY_ALPHA);
-        gridScrollView.setBorderColor(GOLD_R, GOLD_G, GOLD_B, 0.48f);
+        gridScrollView.setBackgroundColor(GPSTheme.color("gps.body", 0x1414148C));
+        gridScrollView.setBorderColor(GPSTheme.color("gps.bodyBorder", 0xF2BF3F7A));
         gridScrollView.style.borderTopWidth.set(2);
         return gridScrollView;
     }
@@ -225,11 +223,12 @@ public class GPSGridOverlay extends OZUIElement {
         cooldownStatusBar.setSize(100, 6, true);
         cooldownStatusBar.setPivot(Pivot.LowerLeft);
         cooldownStatusBar.setPosition(0, 100, true);
-        cooldownStatusBar.setBackgroundColor(0.06f, 0.06f, 0.06f, 0.74f);
-        cooldownStatusBar.setBorderColor(GOLD_R, GOLD_G, GOLD_B, 0.48f);
+        cooldownStatusBar.setBackgroundColor(GPSTheme.color("gps.cooldown", 0x0F0F0FBC));
+        cooldownStatusBar.setBorderColor(GPSTheme.color("gps.bodyBorder", 0xF2BF3F7A));
         cooldownStatusBar.style.borderTopWidth.set(2);
 
         cooldownStatusLabel = new UILabel("");
+        cooldownStatusLabel.setFontColor(GPSTheme.color("gps.text", 0xFFFFFFFF));
         cooldownStatusLabel.setSize(96, 100, true);
         cooldownStatusLabel.setPivot(Pivot.UpperLeft);
         cooldownStatusLabel.setPosition(2, 0, true);
@@ -240,6 +239,7 @@ public class GPSGridOverlay extends OZUIElement {
         cooldownStatusBar.addChild(cooldownStatusLabel);
 
         markerLimitStatusLabel = new UILabel("");
+        markerLimitStatusLabel.setFontColor(GPSTheme.color("gps.text", 0xFFFFFFFF));
         markerLimitStatusLabel.setPivot(Pivot.UpperRight);
         markerLimitStatusLabel.setPosition(98, 0, true);
         markerLimitStatusLabel.style.width.set(36, Unit.Percent);
@@ -545,10 +545,10 @@ public class GPSGridOverlay extends OZUIElement {
         UIElement card = new UIElement();
         card.setSize(250 * scaleFactor, 300 * scaleFactor, false);
         card.setPivot(Pivot.UpperLeft);
-        card.setBackgroundColor(teleportAction == null ? 0.38f : 0.14f, teleportAction == null ? 0.08f : 0.13f,
-                teleportAction == null ? 0.08f : 0.12f, CARD_ALPHA);
+        card.setBackgroundColor(teleportAction == null ? GPSTheme.color("gps.cardUnavailable", 0x601414EA)
+                : GPSTheme.color("gps.card", 0x23211EEA));
         card.setBorder(1);
-        card.setBorderColor(GOLD_R, GOLD_G, GOLD_B, 0.26f);
+        card.setBorderColor(GPSTheme.color("gps.cardBorder", 0xF2BF3F42));
         card.setBorderEdgeRadius(6, false);
         int margin = cardMargin;
         card.style.marginBottom.set(margin, Unit.Pixel);
@@ -579,7 +579,7 @@ public class GPSGridOverlay extends OZUIElement {
             editButton.setPosition(210 * scaleFactor, 295 * scaleFactor, false);
             editButton.setBorderEdgeRadius(5, false);
             editButton.setBorder(1);
-            editButton.setBorderColor(GOLD_R, GOLD_G, GOLD_B, 0.32f);
+            editButton.setBorderColor(GPSTheme.color("gps.cardActionBorder", 0xF2BF3F51));
             editButton.style.paddingBottom.set(5);
             editButton.style.paddingTop.set(5);
             editButton.style.paddingLeft.set(5);
@@ -597,7 +597,7 @@ public class GPSGridOverlay extends OZUIElement {
             deleteButton.setPosition(245 * scaleFactor, 295 * scaleFactor, false);
             deleteButton.setBorderEdgeRadius(5, false);
             deleteButton.setBorder(1);
-            deleteButton.setBorderColor(GOLD_R, GOLD_G, GOLD_B, 0.32f);
+            deleteButton.setBorderColor(GPSTheme.color("gps.cardActionBorder", 0xF2BF3F51));
             deleteButton.style.paddingBottom.set(5);
             deleteButton.style.paddingTop.set(5);
             deleteButton.style.paddingLeft.set(5);
@@ -609,6 +609,7 @@ public class GPSGridOverlay extends OZUIElement {
 
         // marker label
         UILabel markerLabel = new UILabel(label);
+        markerLabel.setFontColor(GPSTheme.color("gps.text", 0xFFFFFFFF));
         markerLabel.setSize((onEdit != null || onDelete != null ? 170 : 210) * scaleFactor, 40 * scaleFactor, false);
         markerLabel.setFontSize(14 * scaleFactor);
         markerLabel.setTextAlign(TextAnchor.UpperLeft);
@@ -715,9 +716,9 @@ public class GPSGridOverlay extends OZUIElement {
         OZUIElement card = new OZUIElement();
         card.setSize(250 * scaleFactor, 300 * scaleFactor, false);
         card.setPivot(Pivot.UpperLeft);
-        card.setBackgroundColor(0.14f, 0.13f, 0.12f, CARD_ALPHA);
+        card.setBackgroundColor(GPSTheme.color("gps.card", 0x23211EEA));
         card.setBorder(1);
-        card.setBorderColor(GOLD_R, GOLD_G, GOLD_B, 0.26f);
+        card.setBorderColor(GPSTheme.color("gps.cardBorder", 0xF2BF3F42));
         card.setBorderEdgeRadius(6, false);
         int margin = cardMargin;
         card.style.marginBottom.set(margin, Unit.Pixel);
@@ -740,6 +741,7 @@ public class GPSGridOverlay extends OZUIElement {
 
         // add marker label
         UILabel addLabel = new UILabel(labelText);
+        addLabel.setFontColor(GPSTheme.color("gps.text", 0xFFFFFFFF));
         addLabel.setSize(210 * scaleFactor, 40 * scaleFactor, false);
         addLabel.setFontSize(14 * scaleFactor);
         addLabel.setTextAlign(TextAnchor.UpperLeft);
@@ -755,7 +757,7 @@ public class GPSGridOverlay extends OZUIElement {
         String closeText = t().get("tc.btn.close", player);
         tab.setTextTooltip(closeText);
         tab.setSize(16.66f, 100, true);
-        tab.setBackgroundColor(0.1f, 0.1f, 0.1f, 0.6f);
+        tab.setBackgroundColor(GPSTheme.color("gps.tabInactive", 0x19191999));
         tab.setPivot(Pivot.UpperLeft);
         tab.setClickable(true);
         tab.setClickAction(event -> {
@@ -771,6 +773,7 @@ public class GPSGridOverlay extends OZUIElement {
         tab.addChild(icon);
         // label
         UILabel label = new UILabel(closeText);
+        label.setFontColor(GPSTheme.color("gps.text", 0xFFFFFFFF));
         label.setSize(100, 25, true);
         label.setFontSize(14);
         label.setPivot(Pivot.LowerLeft);

@@ -1,5 +1,7 @@
 # OmegaZirkel GPS Plugin for Rising World
 
+GPS interfaces now follow the selected OZ Tools UI theme.
+
 **Build baseline:** JDK 25 (`--release 25`) and the bundled Rising World PluginAPI 0.9.4 JAR.
 
 The local `erasePlayerData(int playerDbId)` API removes private markers and anonymizes the creator ID of retained group/global markers, GPS areas, and shared server pins. It is intended for the coordinated player-erasure workflow and is not exposed as an independent player action.
@@ -155,3 +157,5 @@ legacy settings do not enable it. Discord Connect 0.25.2 or later provides the o
 
 Existing GPS marker-name and marker-position disclosure choices are preserved when
 loading older world settings. The corresponding settings now appear under Events.
+
+Theme colors require OZ Tools 0.34.0 or later; older versions retain the original colors.

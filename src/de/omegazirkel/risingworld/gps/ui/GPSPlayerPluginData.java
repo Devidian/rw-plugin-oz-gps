@@ -94,6 +94,7 @@ public class GPSPlayerPluginData extends PlayerPluginData {
 
             private TableCell cell(String text, float width) {
                 UILabel label = new UILabel(text == null ? "" : text);
+                label.setFontColor(GPSTheme.color("gps.text", 0xFFFFFFFF));
                 label.setFont(Font.Default);
                 label.setFontSize(13);
                 label.setTextWrap(false);

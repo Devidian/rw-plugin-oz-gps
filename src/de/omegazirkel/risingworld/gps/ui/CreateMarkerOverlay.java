@@ -21,9 +21,6 @@ import net.risingworld.api.ui.style.Unit;
 
 public class CreateMarkerOverlay extends OZUIElement {
 
-    private static final float GOLD_R = 0.95f;
-    private static final float GOLD_G = 0.75f;
-    private static final float GOLD_B = 0.25f;
 
     private static I18n t() {
         return I18n.getInstance(GPS.name);
@@ -63,7 +60,7 @@ public class CreateMarkerOverlay extends OZUIElement {
         setClickable(false);
         setPivot(Pivot.UpperLeft);
         setSize(100, 100, true);
-        setBackgroundColor(0, 0, 0, 0.4f);
+        setBackgroundColor(GPSTheme.color("gps.backdrop", 0x00000066));
 
         this.onMarkerCreated = onMarkerCreated;
         this.type = type;
@@ -90,8 +87,8 @@ public class CreateMarkerOverlay extends OZUIElement {
         actionsPanel.setSize(25, 5, true);
         actionsPanel.setPivot(Pivot.UpperCenter);
         actionsPanel.setPosition(67, 30, true);
-        actionsPanel.setBackgroundColor(0, 0, 0, 0.86f);
-        actionsPanel.setBorderColor(GOLD_R, GOLD_G, GOLD_B, 0.6f);
+        actionsPanel.setBackgroundColor(GPSTheme.color("gps.panel", 0x000000DB));
+        actionsPanel.setBorderColor(GPSTheme.color("gps.panelBorder", 0xF2BF3F99));
         actionsPanel.setBorder(1);
         actionsPanel.setBorderEdgeRadius(6, false);
         actionsPanel.style.display.set(DisplayStyle.Flex);

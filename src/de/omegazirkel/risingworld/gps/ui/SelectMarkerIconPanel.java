@@ -21,9 +21,6 @@ import net.risingworld.api.ui.style.Wrap;
 
 public class SelectMarkerIconPanel extends OZUIElement {
 
-    private static final float GOLD_R = 0.95f;
-    private static final float GOLD_G = 0.75f;
-    private static final float GOLD_B = 0.25f;
 
     private static I18n t() {
         return I18n.getInstance(GPS.name);
@@ -47,8 +44,8 @@ public class SelectMarkerIconPanel extends OZUIElement {
         this.setSize(35, 70, true);
         this.setPivot(Pivot.MiddleCenter);
         this.setPosition(30, 50, true);
-        this.setBackgroundColor(0, 0, 0, 0.86f);
-        this.setBorderColor(GOLD_R, GOLD_G, GOLD_B, 0.6f);
+        this.setBackgroundColor(GPSTheme.color("gps.panel", 0x000000DB));
+        this.setBorderColor(GPSTheme.color("gps.panelBorder", 0xF2BF3F99));
         this.setBorder(1);
         this.setBorderEdgeRadius(6, false);
         this.style.paddingBottom.set(5);
@@ -70,6 +67,8 @@ public class SelectMarkerIconPanel extends OZUIElement {
         this.addChild(headerSection);
 
         UILabel title = new UILabel(t().get("tc.label.marker.icon", uiPlayer));
+
+        title.setFontColor(GPSTheme.color("gps.text", 0xFFFFFFFF));
         title.setSize(100, 10, true);
         title.setFontSize(17);
         title.setTextAlign(TextAnchor.MiddleCenter);
