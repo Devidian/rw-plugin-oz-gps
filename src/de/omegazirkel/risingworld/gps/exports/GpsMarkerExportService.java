@@ -39,9 +39,9 @@ public final class GpsMarkerExportService {
         return new GpsMarkerExport(
                 result.getInt("id"),
                 result.getString("name"),
-                result.getFloat("pos_x"),
-                result.getFloat("pos_y"),
-                result.getFloat("pos_z"),
+                result.getDouble("pos_x"),
+                result.getDouble("pos_y"),
+                result.getDouble("pos_z"),
                 result.getString("icon"),
                 packedIntRgba(result.getInt("color")),
                 result.getLong("created_at"));

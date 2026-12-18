@@ -1,6 +1,6 @@
 package de.omegazirkel.risingworld.gps;
 
-import net.risingworld.api.utils.Vector3f;
+import net.risingworld.api.utils.Vector3d;
 
 public class Marker {
 
@@ -20,7 +20,7 @@ public class Marker {
     private long createdAt;
 
     // World position
-    private Vector3f position;
+    private Vector3d position;
 
     // Display name
     private String name;
@@ -40,7 +40,7 @@ public class Marker {
     public Marker(int playerId,
             MarkerType type,
             String group,
-            Vector3f position,
+            Vector3d position,
             String name,
             String icon,
             int color,
@@ -63,7 +63,7 @@ public class Marker {
             MarkerType type,
             String group,
             long createdAt,
-            Vector3f position,
+            Vector3d position,
             String name,
             String icon,
             int color,
@@ -99,7 +99,7 @@ public class Marker {
         return createdAt;
     }
 
-    public Vector3f getPosition() {
+    public Vector3d getPosition() {
         return position;
     }
 

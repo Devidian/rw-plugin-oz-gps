@@ -5,7 +5,7 @@ import net.risingworld.api.objects.Area;
 import net.risingworld.api.objects.Player;
 import net.risingworld.api.utils.Utils.ChunkUtils;
 import net.risingworld.api.utils.Vector2i;
-import net.risingworld.api.utils.Vector3f;
+import net.risingworld.api.utils.Vector3d;
 import net.risingworld.api.utils.Vector3i;
 
 /** Central authorization for GPS sector and area restrictions. */
@@ -23,7 +23,7 @@ public final class GPSAreaAccessPolicy {
                 && GPSPlayerPreferences.adminOverride(player);
     }
 
-    public static String teleportDenialKey(Player player, Vector3f target, MarkerType type) {
+    public static String teleportDenialKey(Player player, Vector3d target, MarkerType type) {
         if (adminOverride(player)) {
             return null;
         }
@@ -76,7 +76,7 @@ public final class GPSAreaAccessPolicy {
         };
     }
 
-    private static boolean isSameSector(Player player, Vector3f target) {
+    private static boolean isSameSector(Player player, Vector3d target) {
         if (player == null || target == null) {
             return false;
         }
@@ -84,7 +84,7 @@ public final class GPSAreaAccessPolicy {
         if (source == null) {
             Vector3i sourceChunk = player.getChunkPosition();
             if (sourceChunk == null) {
-                sourceChunk = ChunkUtils.getChunkPosition(player.getPosition());
+                sourceChunk = ChunkUtils.getChunkPosition(player.getPosition64());
             }
             if (sourceChunk == null) {
                 return false;

@@ -6,7 +6,7 @@ import net.risingworld.api.Plugin;
 import net.risingworld.api.objects.Player;
 import net.risingworld.api.utils.Utils.ChunkUtils;
 import net.risingworld.api.utils.Vector2i;
-import net.risingworld.api.utils.Vector3f;
+import net.risingworld.api.utils.Vector3d;
 import net.risingworld.api.utils.Vector3i;
 
 public class GPSEconomy {
@@ -65,7 +65,7 @@ public class GPSEconomy {
                 && GPSPlayerPreferences.adminOverride(player);
     }
 
-    public long teleportCost(Player player, Vector3f targetPosition, MarkerType type) {
+    public long teleportCost(Player player, Vector3d targetPosition, MarkerType type) {
         if (settings.travelCostMode == null || settings.travelCostMode.equalsIgnoreCase("disabled")) {
             return 0L;
         }
@@ -82,7 +82,7 @@ public class GPSEconomy {
         return settings.travelCostCurrencyIdentifier;
     }
 
-    public EconomyResult chargeTeleport(Player player, Vector3f targetPosition, MarkerType type, String label) {
+    public EconomyResult chargeTeleport(Player player, Vector3d targetPosition, MarkerType type, String label) {
         long cost = teleportCost(player, targetPosition, type);
         if (cost <= 0 || hasAdminOverride(player)) {
             return EconomyResult.ok("");
@@ -198,7 +198,7 @@ public class GPSEconomy {
         };
     }
 
-    private long distanceCost(Player player, Vector3f targetPosition, MarkerType type) {
+    private long distanceCost(Player player, Vector3d targetPosition, MarkerType type) {
         int baseCost = switch (type) {
             case STATIC -> settings.travelDistanceBaseCostStatic;
             case PRIVATE -> settings.travelDistanceBaseCostPrivate;
@@ -210,7 +210,7 @@ public class GPSEconomy {
         }
         Vector3i source = player.getChunkPosition();
         if (source == null) {
-            source = ChunkUtils.getChunkPosition(player.getPosition());
+            source = ChunkUtils.getChunkPosition(player.getPosition64());
         }
         Vector3i target = ChunkUtils.getChunkPosition(targetPosition);
         if (source == null || target == null) {

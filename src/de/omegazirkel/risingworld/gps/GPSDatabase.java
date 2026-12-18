@@ -10,7 +10,7 @@ import java.util.List;
 
 import de.omegazirkel.risingworld.GPS;
 import net.risingworld.api.objects.Player;
-import net.risingworld.api.utils.Vector3f;
+import net.risingworld.api.utils.Vector3d;
 
 public class GPSDatabase {
     private static GPSDatabase instance = null;
@@ -488,10 +488,10 @@ public class GPSDatabase {
         try (Statement statement = db.createStatement();
                 ResultSet result = statement.executeQuery(query)) {
             while (result.next()) {
-                Vector3f pos = new Vector3f(
-                        result.getFloat("pos_x"),
-                        result.getFloat("pos_y"),
-                        result.getFloat("pos_z"));
+                Vector3d pos = new Vector3d(
+                        result.getDouble("pos_x"),
+                        result.getDouble("pos_y"),
+                        result.getDouble("pos_z"));
                 long timestamp = result.getLong("created_at");
                 markers.add(new Marker(
                         result.getInt("id"),

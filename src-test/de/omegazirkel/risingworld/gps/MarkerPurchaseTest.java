@@ -14,7 +14,7 @@ import java.util.List;
 import org.junit.Test;
 
 import de.omegazirkel.risingworld.tools.bridge.WalletBridge.WalletCallResult;
-import net.risingworld.api.utils.Vector3f;
+import net.risingworld.api.utils.Vector3d;
 
 public class MarkerPurchaseTest {
     private static final WalletCallResult SUCCESS = new WalletCallResult(true, "");
@@ -131,6 +131,6 @@ public class MarkerPurchaseTest {
     }
 
     private static Marker marker() {
-        return new Marker(42, MarkerType.PRIVATE, null, new Vector3f(1, 2, 3), "marker", "marker", 0, 0);
+        return new Marker(42, MarkerType.PRIVATE, null, new Vector3d(1, 2, 3), "marker", "marker", 0, 0);
     }
 }

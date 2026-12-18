@@ -42,7 +42,7 @@ import net.risingworld.api.ui.style.TextAnchor;
 import net.risingworld.api.ui.style.Unit;
 import net.risingworld.api.ui.style.Wrap;
 import net.risingworld.api.utils.SpawnPointType;
-import net.risingworld.api.utils.Vector3f;
+import net.risingworld.api.utils.Vector3d;
 
 public class GPSGridOverlay extends OZUIElement {
 
@@ -326,13 +326,13 @@ public class GPSGridOverlay extends OZUIElement {
 
         List<Marker> markers = null;
 
-        Vector3f lastDeathPosition = (Vector3f) uiPlayer.getAttribute("death-location");
-        Vector3f lastPositionBeforePort = (Vector3f) uiPlayer.getAttribute("pre-port-location");
-        Vector3f primarySpawnPos = uiPlayer.getSpawnPosition(SpawnPointType.Primary);
-        Vector3f secondarySpawnPos = uiPlayer.getSpawnPosition(SpawnPointType.Secondary);
-        Vector3f tertiarySpawnPos = uiPlayer.getSpawnPosition(SpawnPointType.Tertiary);
-        Vector3f quaternarySpawnPos = uiPlayer.getSpawnPosition(SpawnPointType.Quaternary);
-        Vector3f defaultSpawnPos = uiPlayer.getSpawnPosition(SpawnPointType.Default);
+        Vector3d lastDeathPosition = GPSEventUtils.savedPosition(uiPlayer, "death-location");
+        Vector3d lastPositionBeforePort = GPSEventUtils.savedPosition(uiPlayer, "pre-port-location");
+        Vector3d primarySpawnPos = uiPlayer.getSpawnPosition64(SpawnPointType.Primary);
+        Vector3d secondarySpawnPos = uiPlayer.getSpawnPosition64(SpawnPointType.Secondary);
+        Vector3d tertiarySpawnPos = uiPlayer.getSpawnPosition64(SpawnPointType.Tertiary);
+        Vector3d quaternarySpawnPos = uiPlayer.getSpawnPosition64(SpawnPointType.Quaternary);
+        Vector3d defaultSpawnPos = uiPlayer.getSpawnPosition64(SpawnPointType.Default);
         String orderBy = GPSPlayerPreferences.markerSortOrder(uiPlayer);
 
         switch (type) {
@@ -620,7 +620,7 @@ public class GPSGridOverlay extends OZUIElement {
         return card;
     }
 
-    private String costLabel(Player player, String name, Vector3f position, MarkerType type) {
+    private String costLabel(Player player, String name, Vector3d position, MarkerType type) {
         GPSEconomy economy = GPSEconomy.getInstance();
         if (economy == null) {
             return name;
@@ -784,11 +784,11 @@ public class GPSGridOverlay extends OZUIElement {
         return tab;
     }
 
-    private void executeGridTeleport(Player player, Vector3f position, String label, MarkerType type) {
+    private void executeGridTeleport(Player player, Vector3d position, String label, MarkerType type) {
         executeGridTeleport(player, position, label, type, true);
     }
 
-    private void executeGridTeleport(Player player, Vector3f position, String label, MarkerType type,
+    private void executeGridTeleport(Player player, Vector3d position, String label, MarkerType type,
             boolean saveLastPosition) {
         if (!GPSEventUtils.executeTeleport(player, position, label, type, saveLastPosition)) {
             refreshCooldownStatus(player);

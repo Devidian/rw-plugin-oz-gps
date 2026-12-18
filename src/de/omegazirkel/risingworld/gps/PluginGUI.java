@@ -21,7 +21,7 @@ import net.risingworld.api.callbacks.Callback;
 import net.risingworld.api.objects.Player;
 import net.risingworld.api.ui.UITarget;
 import net.risingworld.api.utils.SpawnPointType;
-import net.risingworld.api.utils.Vector3f;
+import net.risingworld.api.utils.Vector3d;
 
 public class PluginGUI {
     private static PluginGUI instance = null;
@@ -279,15 +279,15 @@ public class PluginGUI {
     public void openStaticTeleportMenu(Player uiPlayer, Callback<Player> onBack) {
         List<MenuItem> menuItems = new ArrayList<>();
 
-        Vector3f lastDeathPosition = (Vector3f) uiPlayer.getAttribute("death-location");
-        Vector3f lastPositionBeforePort = (Vector3f) uiPlayer.getAttribute("pre-port-location");
-        Vector3f primarySpawnPos = uiPlayer.getSpawnPosition(SpawnPointType.Primary);
-        Vector3f secondarySpawnPos = uiPlayer.getSpawnPosition(SpawnPointType.Secondary);
-        Vector3f tertiarySpawnPos = uiPlayer.getSpawnPosition(SpawnPointType.Tertiary);
-        Vector3f quaternarySpawnPos = uiPlayer.getSpawnPosition(SpawnPointType.Quaternary);
-        Vector3f defaultSpawnPos = uiPlayer.getSpawnPosition(SpawnPointType.Default);
+        Vector3d lastDeathPosition = GPSEventUtils.savedPosition(uiPlayer, "death-location");
+        Vector3d lastPositionBeforePort = GPSEventUtils.savedPosition(uiPlayer, "pre-port-location");
+        Vector3d primarySpawnPos = uiPlayer.getSpawnPosition64(SpawnPointType.Primary);
+        Vector3d secondarySpawnPos = uiPlayer.getSpawnPosition64(SpawnPointType.Secondary);
+        Vector3d tertiarySpawnPos = uiPlayer.getSpawnPosition64(SpawnPointType.Tertiary);
+        Vector3d quaternarySpawnPos = uiPlayer.getSpawnPosition64(SpawnPointType.Quaternary);
+        Vector3d defaultSpawnPos = uiPlayer.getSpawnPosition64(SpawnPointType.Default);
 
-        BiFunction<Vector3f, String, Callback<Player>> teleportAction = (Vector3f pos,
+        BiFunction<Vector3d, String, Callback<Player>> teleportAction = (Vector3d pos,
                 String label) -> (Player player) -> {
                     if (GPSEventUtils.executeTeleport(player, pos, label, MarkerType.STATIC)) {
                         player.hideRadialMenu(false);

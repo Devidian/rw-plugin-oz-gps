@@ -4,6 +4,7 @@ import de.omegazirkel.risingworld.GPS;
 import de.omegazirkel.risingworld.tools.I18n;
 import net.risingworld.api.Server;
 import net.risingworld.api.objects.Player;
+import net.risingworld.api.utils.Vector3d;
 import net.risingworld.api.utils.Vector3f;
 
 public class GPSEventUtils {
@@ -13,11 +14,17 @@ public class GPSEventUtils {
         return I18n.getInstance(GPS.name);
     }
 
-    public static boolean executeTeleport(Player uiPlayer, Vector3f pos, String label, MarkerType type) {
+    public static Vector3d savedPosition(Player player, String attribute) {
+        Object value = player.getAttribute(attribute);
+        if (value instanceof Vector3d position) return position;
+        return value instanceof Vector3f legacy ? new Vector3d(legacy) : null;
+    }
+
+    public static boolean executeTeleport(Player uiPlayer, Vector3d pos, String label, MarkerType type) {
         return executeTeleport(uiPlayer, pos, label, type, true);
     }
 
-    public static boolean executeTeleport(Player uiPlayer, Vector3f pos, String label, MarkerType type,
+    public static boolean executeTeleport(Player uiPlayer, Vector3d pos, String label, MarkerType type,
             boolean saveLastPosition) {
 		String restrictionDenialKey = GPSAreaAccessPolicy.teleportDenialKey(uiPlayer, pos, type);
 		if (restrictionDenialKey != null) {
@@ -57,7 +64,7 @@ public class GPSEventUtils {
             }
         }
         if (saveLastPosition)
-            uiPlayer.setAttribute("pre-port-location", uiPlayer.getPosition());
+            uiPlayer.setAttribute("pre-port-location", uiPlayer.getPosition64());
         uiPlayer.setPosition(pos);
         TeleportCooldowns.recordUse(uiPlayer, type);
         switch (type) {
@@ -79,7 +86,7 @@ public class GPSEventUtils {
         return true;
     }
 
-    public static void onStaticGPSEvent(Player p, String gpsName, Vector3f targetPos) {
+    public static void onStaticGPSEvent(Player p, String gpsName, Vector3d targetPos) {
         p.sendTextMessage(t().get("tc.gps.static", p).replace("PH_GPS_NAME", gpsName));
         String staticMsgKey = "tc.discord.gps.static.event";
         if (!s.eventIncludeMarkerName && !s.eventIncludeMarkerPosition) {
@@ -98,7 +105,7 @@ public class GPSEventUtils {
                 "teleport.static", "oz-gps", "teleport"));
     }
 
-    public static void onPrivateGPSEvent(Player p, String gpsName, Vector3f targetPos) {
+    public static void onPrivateGPSEvent(Player p, String gpsName, Vector3d targetPos) {
         p.sendTextMessage(
                 t().get("tc.gps.private", p).replace("PH_GPS_NAME", gpsName));
         notifyTeleportObservers(p, MarkerType.PRIVATE);
@@ -119,7 +126,7 @@ public class GPSEventUtils {
                 "teleport.private", "oz-gps", "teleport"));
     }
 
-    public static void onGroupGPSEvent(Player p, String gpsName, Vector3f targetPos) {
+    public static void onGroupGPSEvent(Player p, String gpsName, Vector3d targetPos) {
         p.sendTextMessage(t().get("tc.gps.group", p).replace("PH_GPS_NAME", gpsName));
         notifyTeleportObservers(p, MarkerType.GROUP);
         String groupMsgKey = "tc.discord.gps.group.event";
@@ -138,7 +145,7 @@ public class GPSEventUtils {
                 "teleport.group", "oz-gps", "teleport"));
     }
 
-    public static void onGlobalGPSEvent(Player p, String gpsName, Vector3f targetPos) {
+    public static void onGlobalGPSEvent(Player p, String gpsName, Vector3d targetPos) {
         p.sendTextMessage(t().get("tc.gps.global", p).replace("PH_GPS_NAME", gpsName));
         notifyTeleportObservers(p, MarkerType.GLOBAL);
         String globalMsgKey = "tc.discord.gps.global.event";

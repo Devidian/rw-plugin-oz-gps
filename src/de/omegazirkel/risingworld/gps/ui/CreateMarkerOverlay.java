@@ -122,7 +122,7 @@ public class CreateMarkerOverlay extends OZUIElement {
                             player.getDbID(),
                             type,
                             groupName,
-                            player.getPosition(),
+                            player.getPosition64(),
                             selectedMarkerName,
                             selectedMarkerKey,
                             0xFFFFFFFF,

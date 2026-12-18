@@ -1,8 +1,10 @@
 # OmegaZirkel GPS Plugin for Rising World
 
+Requires Rising World 0.9.4.5 and OZ Tools 0.37.0. New markers, teleport destinations and distance calculations use higher precision far from the world origin. Existing markers remain usable.
+
 GPS interfaces now follow the selected OZ Tools UI theme.
 
-**Build baseline:** JDK 25 (`--release 25`) and the bundled Rising World PluginAPI 0.9.4 JAR.
+**Build baseline:** JDK 25 (`--release 25`) and the bundled Rising World PluginAPI 0.9.4.5 JAR.
 
 The local `erasePlayerData(int playerDbId)` API removes private markers and anonymizes the creator ID of retained group/global markers, GPS areas, and shared server pins. It is intended for the coordinated player-erasure workflow and is not exposed as an independent player action.
 
@@ -150,7 +152,7 @@ Twelve new location marker motifs are available in modern and classic themes for
 
 Each event code has an `eventLogs.<code>.enabled` world setting and an administrator setting. Missing values default to enabled. The switches only control event reporting.
 
-Event reports use the optional OZ Events provider. Install OZ Tools 0.31.3 or later before installing this plugin.
+Event reports use the optional OZ Events provider. Install OZ Tools 0.37.0 or later before installing this plugin.
 Gameplay continues when OZ Events is absent. Legacy Discord event channel and thread settings in existing world settings files are ignored. Configure the event language, retention and
 optional Discord forwarding in OZ Events. Forwarding is disabled by default and
 legacy settings do not enable it. Discord Connect 0.25.2 or later provides the optional threaded transport.
@@ -158,4 +160,4 @@ legacy settings do not enable it. Discord Connect 0.25.2 or later provides the o
 Existing GPS marker-name and marker-position disclosure choices are preserved when
 loading older world settings. The corresponding settings now appear under Events.
 
-Theme colors require OZ Tools 0.34.0 or later; older versions retain the original colors.
+Theme colors require OZ Tools 0.37.0 or later; older versions retain the original colors.

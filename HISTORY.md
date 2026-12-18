@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+## [0.15.0] - 2026-12-18
+
+- New markers, teleport destinations and distance calculations use higher precision far from the world origin. Existing markers remain usable.
+- Java position paths now use Vector3d. Rebuild integrations using the changed signatures. SQLite storage and map schema 1 remain compatible.
+- Requires Rising World 0.9.4.5 and OZ Tools 0.37.0.
+
 ## [0.14.3] - 2026-12-11 | OZ UI theme support
 
 - Apply the active OZ Tools UI theme to GPS marker, teleport and server-pin interfaces. Older Tools versions retain the previous colors.

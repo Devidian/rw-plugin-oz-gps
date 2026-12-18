@@ -12,7 +12,8 @@ import java.sql.Statement;
 
 import org.junit.Test;
 
-import net.risingworld.api.utils.Vector3f;
+import de.omegazirkel.risingworld.gps.exports.GpsMarkerExportService;
+import net.risingworld.api.utils.Vector3d;
 
 public class MarkerPersistenceFailureTest {
     @Test
@@ -51,7 +52,27 @@ public class MarkerPersistenceFailureTest {
         }
     }
 
+    @Test
+    public void distantMarkerRetainsPrecisionThroughStorageAndMapExport() throws Exception {
+        try (Connection connection = DriverManager.getConnection("jdbc:sqlite::memory:")) {
+            GPSDatabase database = GPSDatabase.createForTesting(connection);
+            double boundary = 33_554_432.0;
+            Vector3d position = new Vector3d(boundary - 0.125, 10.25, -boundary - 0.125);
+            Marker marker = new Marker(42, MarkerType.GLOBAL, null, position, "distant", "marker", 0, 0);
+            assertTrue(database.saveMarkerResult(marker));
+
+            Vector3d stored = database.getGlobalMarkers("DESC").getFirst().getPosition();
+            assertEquals(position.x, stored.x, 0.0);
+            assertEquals(position.y, stored.y, 0.0);
+            assertEquals(position.z, stored.z, 0.0);
+            var export = new GpsMarkerExportService(connection).exportGlobalMarkers(null).markers().getFirst();
+            assertEquals(position.x, export.x(), 0.0);
+            assertEquals(position.y, export.y(), 0.0);
+            assertEquals(position.z, export.z(), 0.0);
+        }
+    }
+
     private Marker marker(String name) {
-        return new Marker(42, MarkerType.PRIVATE, null, new Vector3f(1, 2, 3), name, "marker", 0, 0);
+        return new Marker(42, MarkerType.PRIVATE, null, new Vector3d(1, 2, 3), name, "marker", 0, 0);
     }
 }
