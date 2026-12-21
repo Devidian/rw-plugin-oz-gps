@@ -82,9 +82,17 @@ public class GPSEconomy {
         return settings.travelCostCurrencyIdentifier;
     }
 
+    long effectiveTeleportCost(Player player, Vector3d target, MarkerType type) {
+        return hasAdminOverride(player) ? 0L : teleportCost(player, target, type);
+    }
+
+    WalletBridge.BalanceInfo travelBalance(Player player, MarkerType type) {
+        return wallet.balance(player.getDbID(), teleportCurrency(type));
+    }
+
     public EconomyResult chargeTeleport(Player player, Vector3d targetPosition, MarkerType type, String label) {
-        long cost = teleportCost(player, targetPosition, type);
-        if (cost <= 0 || hasAdminOverride(player)) {
+        long cost = effectiveTeleportCost(player, targetPosition, type);
+        if (cost <= 0) {
             return EconomyResult.ok("");
         }
         if (!wallet.isAvailable()) {

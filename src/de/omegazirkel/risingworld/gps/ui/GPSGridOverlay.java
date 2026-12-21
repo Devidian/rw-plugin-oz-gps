@@ -8,7 +8,6 @@ import de.omegazirkel.risingworld.gps.GPSAccessPolicy;
 import de.omegazirkel.risingworld.gps.GPSAreaAccessPolicy;
 import de.omegazirkel.risingworld.gps.GPSPlayerPreferences;
 import de.omegazirkel.risingworld.gps.GPSEconomy;
-import de.omegazirkel.risingworld.gps.GPSEventUtils;
 import de.omegazirkel.risingworld.gps.Marker;
 import de.omegazirkel.risingworld.gps.MarkerPermissions;
 import de.omegazirkel.risingworld.gps.MarkerType;
@@ -41,7 +40,7 @@ import net.risingworld.api.ui.style.ScaleMode;
 import net.risingworld.api.ui.style.TextAnchor;
 import net.risingworld.api.ui.style.Unit;
 import net.risingworld.api.ui.style.Wrap;
-import net.risingworld.api.utils.SpawnPointType;
+import de.omegazirkel.risingworld.gps.PluginGUI;
 import net.risingworld.api.utils.Vector3d;
 
 public class GPSGridOverlay extends OZUIElement {
@@ -326,13 +325,6 @@ public class GPSGridOverlay extends OZUIElement {
 
         List<Marker> markers = null;
 
-        Vector3d lastDeathPosition = GPSEventUtils.savedPosition(uiPlayer, "death-location");
-        Vector3d lastPositionBeforePort = GPSEventUtils.savedPosition(uiPlayer, "pre-port-location");
-        Vector3d primarySpawnPos = uiPlayer.getSpawnPosition64(SpawnPointType.Primary);
-        Vector3d secondarySpawnPos = uiPlayer.getSpawnPosition64(SpawnPointType.Secondary);
-        Vector3d tertiarySpawnPos = uiPlayer.getSpawnPosition64(SpawnPointType.Tertiary);
-        Vector3d quaternarySpawnPos = uiPlayer.getSpawnPosition64(SpawnPointType.Quaternary);
-        Vector3d defaultSpawnPos = uiPlayer.getSpawnPosition64(SpawnPointType.Default);
         String orderBy = GPSPlayerPreferences.markerSortOrder(uiPlayer);
 
         switch (type) {
@@ -346,51 +338,16 @@ public class GPSGridOverlay extends OZUIElement {
                 markers = GPSDatabase.getInstance().getGlobalMarkers(orderBy);
                 break;
             case STATIC:
-                if (primarySpawnPos != null)
-                    iconGrid.addChild(createMarkerCard(uiPlayer, costLabel(uiPlayer, t().get("tc.menu.static.primary.spawn", uiPlayer), primarySpawnPos, MarkerType.STATIC),
-                            AssetManager.getIcon(uiPlayer, "marker-sleep-restroom"), null, null, onTeleport -> {
-                                executeGridTeleport(uiPlayer, primarySpawnPos,
-                                        t().get("tc.menu.static.primary.spawn", uiPlayer), MarkerType.STATIC);
-                            }));
-                if (secondarySpawnPos != null)
-                    iconGrid.addChild(createMarkerCard(uiPlayer, costLabel(uiPlayer, t().get("tc.menu.static.secondary.spawn", uiPlayer), secondarySpawnPos, MarkerType.STATIC),
-                            AssetManager.getIcon(uiPlayer, "marker-sleep-tent"), null, null, onTeleport -> {
-                                executeGridTeleport(uiPlayer, secondarySpawnPos,
-                                        t().get("tc.menu.static.secondary.spawn", uiPlayer), MarkerType.STATIC);
-                            }));
-                if (tertiarySpawnPos != null)
-                    iconGrid.addChild(createMarkerCard(uiPlayer, costLabel(uiPlayer, t().get("tc.menu.static.tertiary.spawn", uiPlayer), tertiarySpawnPos, MarkerType.STATIC),
-                            AssetManager.getIcon(uiPlayer, "marker-sleep-king-size-bed"), null, null, onTeleport -> {
-                                executeGridTeleport(uiPlayer, tertiarySpawnPos,
-                                        t().get("tc.menu.static.tertiary.spawn", uiPlayer), MarkerType.STATIC);
-                            }));
-                if (quaternarySpawnPos != null)
-                    iconGrid.addChild(createMarkerCard(uiPlayer, costLabel(uiPlayer, t().get("tc.menu.static.quaternary.spawn", uiPlayer), quaternarySpawnPos, MarkerType.STATIC),
-                            AssetManager.getIcon(uiPlayer, "marker-sleep-sign"), null, null, onTeleport -> {
-                                executeGridTeleport(uiPlayer, quaternarySpawnPos,
-                                        t().get("tc.menu.static.quaternary.spawn", uiPlayer), MarkerType.STATIC);
-                            }));
-                if (defaultSpawnPos != null)
-                    iconGrid.addChild(createMarkerCard(uiPlayer, costLabel(uiPlayer, t().get("tc.menu.static.default.spawn", uiPlayer), defaultSpawnPos, MarkerType.STATIC),
-                            AssetManager.getIcon(uiPlayer, "marker-coast-jetty"), null, null, onTeleport -> {
-                                executeGridTeleport(uiPlayer, defaultSpawnPos,
-                                        t().get("tc.menu.static.default.spawn", uiPlayer), MarkerType.STATIC);
-                            }));
-                if (lastDeathPosition != null)
-                    iconGrid.addChild(
-                            createMarkerCard(uiPlayer, costLabel(uiPlayer, t().get("tc.menu.static.deathport", uiPlayer), lastDeathPosition, MarkerType.STATIC),
-                                    AssetManager.getIcon(uiPlayer, "marker-sleep-rip"), null, null, onTeleport -> {
-                                        executeGridTeleport(uiPlayer, lastDeathPosition,
-                                                t().get("tc.menu.static.deathport", uiPlayer), MarkerType.STATIC,
-                                                false);
-                                    }));
-                if (lastPositionBeforePort != null)
+                var travel = PluginGUI.getInstance().travel();
+                for (var destination : travel.fixed(uiPlayer)) {
+                    Marker target = destination.marker();
                     iconGrid.addChild(createMarkerCard(uiPlayer,
-                            costLabel(uiPlayer, t().get("tc.menu.static.backport", uiPlayer), lastPositionBeforePort, MarkerType.STATIC),
-                            AssetManager.getIcon(uiPlayer, "marker-special-destination"), null, null, onTeleport -> {
-                                executeGridTeleport(uiPlayer, lastPositionBeforePort,
-                                        t().get("tc.menu.static.backport", uiPlayer), MarkerType.STATIC, false);
+                            costLabel(uiPlayer, target.getName(), target.getPosition(), type),
+                            AssetManager.getIcon(uiPlayer, target.getIcon()), null, null, ignored -> {
+                                close(uiPlayer);
+                                travel.request(uiPlayer, destination);
                             }));
+                }
                 break;
             default:
                 break;
@@ -531,7 +488,8 @@ public class GPSGridOverlay extends OZUIElement {
                     AssetManager.getIcon(player, marker.getIcon()), null, null, null);
         }
         return createMarkerCard(player, costLabel(player, marker.getName(), marker.getPosition(), marker.getType()), AssetManager.getIcon(player, marker.getIcon()), onDeleteCallback, onEditCallback, onTeleport -> {
-                    executeGridTeleport(player, marker.getPosition(), marker.getName(), marker.getType());
+                    close(player);
+                    PluginGUI.getInstance().travel().request(player, marker);
                 });
     }
 
@@ -782,19 +740,6 @@ public class GPSGridOverlay extends OZUIElement {
         tab.addChild(label);
 
         return tab;
-    }
-
-    private void executeGridTeleport(Player player, Vector3d position, String label, MarkerType type) {
-        executeGridTeleport(player, position, label, type, true);
-    }
-
-    private void executeGridTeleport(Player player, Vector3d position, String label, MarkerType type,
-            boolean saveLastPosition) {
-        if (!GPSEventUtils.executeTeleport(player, position, label, type, saveLastPosition)) {
-            refreshCooldownStatus(player);
-            return;
-        }
-        close(player);
     }
 
     private void startCooldownTimer(Player player) {

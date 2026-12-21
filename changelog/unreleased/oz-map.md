@@ -1,0 +1,4 @@
+- - Add optional OZ Map layers for static, private, group and global markers with GPS confirmation and live access checks.
+- Open GPS confirmation after the client closes the map so the close request cannot dismiss both windows.
+- Use native Yes/No confirmation with destination and cost for GPS travel from the map, grid and radial menu.
+- Include all four GPS map controls in plugin settings.

@@ -7,6 +7,7 @@ import java.sql.SQLException;
 import de.omegazirkel.risingworld.gps.DiscordConnect;
 import de.omegazirkel.risingworld.gps.GPSEconomy;
 import de.omegazirkel.risingworld.gps.GPSDatabase;
+import de.omegazirkel.risingworld.gps.GpsMapProvider;
 import de.omegazirkel.risingworld.gps.GPSPluginInfoStatusProvider;
 import de.omegazirkel.risingworld.gps.GPSPlayerPreferences;
 import de.omegazirkel.risingworld.gps.PluginGUI;
@@ -46,6 +47,7 @@ class GPSRuntime extends Plugin {
 	public static PlayerSettings ps;
 	private static final String WEBSERVER_MARKER_ROUTE = "marker";
 	private GpsGlobalMarkerRoute webserverMarkerRoute;
+    private AutoCloseable mapLayers;
 
 	public static OZLogger logger() {
 		return OZLogger.getInstance("OZ.GPS");
@@ -82,6 +84,12 @@ class GPSRuntime extends Plugin {
 		// connect plugins
 		DiscordConnect.init(this);
 		GPSEconomy.init(this, s);
+        try {
+            mapLayers = GpsMapProvider.register((GPS) this, t);
+            logger().info("Registered GPS map layers");
+        } catch (LinkageError | RuntimeException unavailable) {
+            logger().warn("Optional GPS map unavailable " + unavailable);
+        }
 
 		// register plugin settings
 		PlayerPluginSettingsOverlay.registerPlayerPluginSettings(new GPSPlayerPluginSettings(getDescription("version")));
@@ -97,6 +105,12 @@ class GPSRuntime extends Plugin {
 
 	@Override
 	public void onDisable() {
+        if (gui != null && gui.travel() != null) gui.travel().close();
+        if (mapLayers != null) {
+            try { mapLayers.close(); }
+            catch (Exception | LinkageError failure) { logger().warn("GPS map cleanup failed " + failure); }
+            mapLayers = null;
+        }
         if (erasureRegistration != null) erasureRegistration.close();
 		if (webserverMarkerRoute != null) {
 			unregisterWebserverHandler(WEBSERVER_MARKER_ROUTE);

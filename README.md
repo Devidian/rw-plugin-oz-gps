@@ -161,3 +161,14 @@ Existing GPS marker-name and marker-position disclosure choices are preserved wh
 loading older world settings. The corresponding settings now appear under Events.
 
 Theme colors require OZ Tools 0.37.0 or later; older versions retain the original colors.
+
+## Optional OZ Map integration
+
+Toggle static, private, group and global GPS markers separately. GPS settings, minimum playtime and your current scope determine what you see. Administrators can limit gps:static, gps:private, gps:group and gps:global to explored areas in OZ Map.
+
+Hover for the destination, icon, travel price and any restrictions. Click an available marker to open native GPS confirmation. Cancelling leaves your balance and cooldown unchanged. GPS checks access and the destination again before travel. If the destination or price changed, select it again. Death and return trips preserve the existing return position. GPS works without OZ Map.
+
+## Teleport confirmation
+
+The map, grid and radial menu use the native Rising World Yes/No dialog for every GPS trip, including spawn, death and return. It shows the destination and current cost. Only Yes authorizes travel. For editable markers, the radial menu offers Teleport, Edit and Delete according to your permissions.
+Admins can control all four GPS layers in Registered map layers, including scopes unavailable to their own character. These switches only affect the map.

@@ -1,4 +1,10 @@
 {
+  "gps.travel.title": "Confirm teleport",
+  "gps.travel.question": "Teleport to “PH_NAME”?\nCost: PH_COST",
+  "gps.travel.free": "free",
+  "gps.travel.changed": "Destination, access or price changed. Please select the destination again.",
+  "gps.map.wallet": "Balance unavailable",
+  "gps.map.funds": "Insufficient funds",
   "gps": {
     "tooltip": {
       "delete": "Delete",

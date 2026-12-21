@@ -1,5 +1,8 @@
 # PLANS.md
 
+- [x] Always advertise all four GPS layer settings to server admins.
+- [x] Shared native teleport confirmation. Accepted on Development.
+- [x] [GPS layers for OZ Map](docs/archive/2026-12-21-map-m8.md). Accepted on Development.
 - [ ] Complete durable recovery for paid marker creation across Wallet and GPS database failures, and validate the flow on Development.
 
 Planning is stored in repository-local docs.

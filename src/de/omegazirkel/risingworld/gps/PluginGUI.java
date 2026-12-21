@@ -3,13 +3,12 @@ package de.omegazirkel.risingworld.gps;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import java.util.function.BiFunction;
 
 import de.omegazirkel.risingworld.GPS;
 import de.omegazirkel.risingworld.gps.GPSEconomy.EconomyResult;
 import de.omegazirkel.risingworld.gps.ui.CreateMarkerOverlay;
 import de.omegazirkel.risingworld.gps.ui.GPSGridOverlay;
-import de.omegazirkel.risingworld.gps.ui.TeleportOverlay;
+import de.omegazirkel.risingworld.gps.ui.ConfirmMarkerDeleteOverlay;
 import de.omegazirkel.risingworld.tools.I18n;
 import de.omegazirkel.risingworld.tools.ui.AssetManager;
 import de.omegazirkel.risingworld.tools.ui.MenuItem;
@@ -20,8 +19,6 @@ import net.risingworld.api.Plugin;
 import net.risingworld.api.callbacks.Callback;
 import net.risingworld.api.objects.Player;
 import net.risingworld.api.ui.UITarget;
-import net.risingworld.api.utils.SpawnPointType;
-import net.risingworld.api.utils.Vector3d;
 
 public class PluginGUI {
     private static PluginGUI instance = null;
@@ -72,6 +69,10 @@ public class PluginGUI {
         return I18n.getInstance(GPS.name);
     }
 
+    private TeleportConfirmation travel;
+
+    public TeleportConfirmation travel() { return travel; }
+
     private PluginGUI() {
 
     }
@@ -102,7 +103,9 @@ public class PluginGUI {
         }
         for (String key : serverPinKeys) AssetManager.loadIconFromPlugin(p, key);
 
-        return getInstance();
+        PluginGUI gui = getInstance();
+        gui.travel = new TeleportConfirmation(p, t());
+        return gui;
     }
 
     public static PluginGUI getInstance() {
@@ -112,32 +115,48 @@ public class PluginGUI {
         return instance;
     }
 
-    private MenuItem fromMarker(Marker marker, Callback<Boolean> onTeleportAborted) {
-        return new MenuItem(
-                marker.getIcon(),
-                marker.getName(),
-                (Player p) -> {
-                    OZUIElement overlay = null;
-                    // remove existing overlays from this plugin before adding
-                    if (p.hasAttribute("gps-ui-overlay")) {
-                        overlay = (OZUIElement) p.getAttribute("gps-ui-overlay");
-                        p.removeUIElement(overlay);
-                    }
-                    TeleportOverlay to = new TeleportOverlay(p, marker, b -> {
-                        if (!b) {
-                            p.sendTextMessage(t().get("tc.gps.canceled", p));
-                            onTeleportAborted.onCall(true);
-                            return;
-                        }
-                        GPSEventUtils.executeTeleport(p, marker.getPosition(), marker.getName(), marker.getType());
-                    }, markerChanged -> {
-                        onTeleportAborted.onCall(true);
-                    });
-                    p.setAttribute("gps-ui-overlay", to);
-
-                    p.hideRadialMenu(true);
-                    p.addUIElement(to, UITarget.Modal);
+    private MenuItem fromMarker(Marker marker, Callback<Boolean> back) {
+        return new MenuItem(marker.getIcon(), marker.getName(), player -> {
+            Callback<Player> teleport = p -> {
+                p.hideRadialMenu(false);
+                travel.request(p, marker);
+            };
+            boolean edit = MarkerPermissions.canManage(player, marker);
+            boolean delete = MarkerPermissions.canDelete(player, marker);
+            if (!edit && !delete) {
+                teleport.onCall(player);
+                return;
+            }
+            List<MenuItem> actions = new ArrayList<>();
+            actions.add(new MenuItem(marker.getIcon(), t().get("tc.btn.teleport", player), teleport));
+            if (edit) actions.add(new MenuItem("gps-marker-edit", t().get("tc.btn.edit", player), p -> {
+                p.hideRadialMenu(true);
+                Marker copy = new Marker(marker.getId(), marker.getPlayerId(), marker.getType(), marker.getGroup(),
+                        marker.getCreatedAt(), marker.getPosition(), marker.getName(), marker.getIcon(),
+                        marker.getColor(), marker.getCost());
+                var overlay = new CreateMarkerOverlay(p, copy, updated -> {
+                    if (GPSDatabase.getInstance().updateMarkerDetails(marker, p, updated.getName(), updated.getIcon()))
+                        p.sendTextMessage(t().get("tc.gps.marker.updated", p).replace("PH_MARKER_NAME", updated.getName()));
+                    back.onCall(true);
                 });
+                p.setAttribute("gps-ui-overlay", overlay);
+                p.addUIElement(overlay, UITarget.Modal);
+            }));
+            if (delete) actions.add(new MenuItem("gps-marker-delete", t().get("tc.btn.remove", player), p -> {
+                Callback<Boolean> remove = ignored -> {
+                    if (GPSDatabase.getInstance().deleteMarker(marker, p))
+                        p.sendTextMessage(t().get("tc.gps.deleted", p).replace("PH_MARKER_NAME", marker.getName()));
+                    back.onCall(true);
+                };
+                if (GPSPlayerPreferences.confirmMarkerDelete(p)) {
+                    p.hideRadialMenu(true);
+                    p.addUIElement(new ConfirmMarkerDeleteOverlay(p, marker, remove, back), UITarget.Modal);
+                } else remove.onCall(true);
+            }));
+            actions.add(MenuItem.backMenu(player, p -> back.onCall(true)));
+            actions.add(MenuItem.closeMenu(player));
+            PluginMenuManager.showMenu(player, actions);
+        });
     }
 
     public void openMainMenu(Player uiPlayer) {
@@ -279,65 +298,13 @@ public class PluginGUI {
     public void openStaticTeleportMenu(Player uiPlayer, Callback<Player> onBack) {
         List<MenuItem> menuItems = new ArrayList<>();
 
-        Vector3d lastDeathPosition = GPSEventUtils.savedPosition(uiPlayer, "death-location");
-        Vector3d lastPositionBeforePort = GPSEventUtils.savedPosition(uiPlayer, "pre-port-location");
-        Vector3d primarySpawnPos = uiPlayer.getSpawnPosition64(SpawnPointType.Primary);
-        Vector3d secondarySpawnPos = uiPlayer.getSpawnPosition64(SpawnPointType.Secondary);
-        Vector3d tertiarySpawnPos = uiPlayer.getSpawnPosition64(SpawnPointType.Tertiary);
-        Vector3d quaternarySpawnPos = uiPlayer.getSpawnPosition64(SpawnPointType.Quaternary);
-        Vector3d defaultSpawnPos = uiPlayer.getSpawnPosition64(SpawnPointType.Default);
-
-        BiFunction<Vector3d, String, Callback<Player>> teleportAction = (Vector3d pos,
-                String label) -> (Player player) -> {
-                    if (GPSEventUtils.executeTeleport(player, pos, label, MarkerType.STATIC)) {
-                        player.hideRadialMenu(false);
-                    }
-                };
-
-        if (primarySpawnPos != null)
-            menuItems.add(new MenuItem("marker-sleep-restroom",
-                    t().get("tc.menu.static.primary.spawn", uiPlayer),
-                    teleportAction.apply(primarySpawnPos, t().get("tc.menu.static.primary.spawn", uiPlayer))));
-        if (secondarySpawnPos != null)
-            menuItems.add(
-                    new MenuItem("marker-sleep-tent",
-                            t().get("tc.menu.static.secondary.spawn", uiPlayer),
-                            teleportAction.apply(secondarySpawnPos,
-                                    t().get("tc.menu.static.secondary.spawn", uiPlayer))));
-        if (tertiarySpawnPos != null)
-            menuItems.add(new MenuItem("marker-sleep-king-size-bed",
-                    t().get("tc.menu.static.tertiary.spawn", uiPlayer),
-                    teleportAction.apply(tertiarySpawnPos, t().get("tc.menu.static.tertiary.spawn", uiPlayer))));
-        if (quaternarySpawnPos != null)
-            menuItems.add(
-                    new MenuItem("marker-sleep-sign",
-                            t().get("tc.menu.static.quaternary.spawn", uiPlayer),
-                            teleportAction.apply(quaternarySpawnPos,
-                                    t().get("tc.menu.static.quaternary.spawn", uiPlayer))));
-        if (defaultSpawnPos != null)
-            menuItems.add(new MenuItem("marker-coast-jetty",
-                    t().get("tc.menu.static.default.spawn", uiPlayer),
-                    teleportAction.apply(defaultSpawnPos, t().get("tc.menu.static.default.spawn", uiPlayer))));
-        if (lastPositionBeforePort != null)
-            menuItems.add(
-                    new MenuItem("marker-special-destination",
-                            t().get("tc.menu.static.backport", uiPlayer),
-                            (Player p) -> {
-                                if (GPSEventUtils.executeTeleport(uiPlayer, lastPositionBeforePort,
-                                        t().get("tc.menu.static.backport", uiPlayer), MarkerType.STATIC, false)) {
-                                    p.hideRadialMenu(false);
-                                }
-                            }));
-        if (lastDeathPosition != null)
-            menuItems.add(
-                    new MenuItem("marker-sleep-rip",
-                            t().get("tc.menu.static.deathport", uiPlayer),
-                            (Player p) -> {
-                                if (GPSEventUtils.executeTeleport(uiPlayer, lastDeathPosition,
-                                        t().get("tc.menu.static.deathport", uiPlayer), MarkerType.STATIC, false)) {
-                                    p.hideRadialMenu(false);
-                                }
-                            }));
+        for (var destination : travel.fixed(uiPlayer)) {
+            Marker marker = destination.marker();
+            menuItems.add(new MenuItem(marker.getIcon(), marker.getName(), player -> {
+                player.hideRadialMenu(false);
+                travel.request(player, destination);
+            }));
+        }
 
         menuItems.add(MenuItem.closeMenu(uiPlayer));
         menuItems.add(MenuItem.backMenu(uiPlayer, onBack));

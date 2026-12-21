@@ -1,6 +1,10 @@
 # History / Changelog / Commitlog
 
 ## Unreleased
+- Expose all four registered GPS map switches in admin settings independently of the admin’s own access.
+- Confirm GPS travel from the map, grid and radial menu in a native Yes/No dialog with destination and price.
+- Wait for map closure before showing GPS teleport confirmation.
+- Add optional OZ Map layers for static, private, group and global markers with GPS confirmation and live access checks.
 
 ## [0.15.0] - 2026-12-18
 

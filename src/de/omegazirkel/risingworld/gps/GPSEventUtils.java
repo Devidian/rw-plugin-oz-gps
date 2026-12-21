@@ -20,34 +20,40 @@ public class GPSEventUtils {
         return value instanceof Vector3f legacy ? new Vector3d(legacy) : null;
     }
 
+    /** Shared read-only preflight for GPS actions and map tooltips. */
+    static String teleportDenial(Player uiPlayer, Vector3d pos, MarkerType type) {
+        String restrictionDenialKey = GPSAreaAccessPolicy.teleportDenialKey(uiPlayer, pos, type);
+        if (restrictionDenialKey != null) {
+            return t().get(restrictionDenialKey, uiPlayer);
+        }
+        if (!GPSAccessPolicy.canUse(uiPlayer, type)) {
+            return t().get("tc.gps.playtime.required", uiPlayer)
+                    .replace("PH_REQUIRED_MINUTES", String.valueOf(GPSAccessPolicy.requiredMinutes()))
+                    .replace("PH_REMAINING_MINUTES", String.valueOf(GPSAccessPolicy.remainingMinutes(uiPlayer)));
+        }
+        boolean canLeaveArea = (boolean) uiPlayer.getPermissionValue("area_canleave", true);
+
+        if (!canLeaveArea) {
+            return t().get("tc.gps.cant.leave", uiPlayer);
+        }
+        int cooldownRemaining = TeleportCooldowns.remainingSeconds(uiPlayer, type);
+        if (cooldownRemaining > 0) {
+            return t().get("tc.gps.cooldown.active", uiPlayer)
+                    .replace("PH_SECONDS", String.valueOf(cooldownRemaining))
+                    .replace("PH_MARKER_TYPE", t().get(TeleportCooldowns.displayTypeKey(type), uiPlayer));
+        }
+        return null;
+    }
+
     public static boolean executeTeleport(Player uiPlayer, Vector3d pos, String label, MarkerType type) {
         return executeTeleport(uiPlayer, pos, label, type, true);
     }
 
     public static boolean executeTeleport(Player uiPlayer, Vector3d pos, String label, MarkerType type,
             boolean saveLastPosition) {
-		String restrictionDenialKey = GPSAreaAccessPolicy.teleportDenialKey(uiPlayer, pos, type);
-		if (restrictionDenialKey != null) {
-			uiPlayer.sendTextMessage(t().get(restrictionDenialKey, uiPlayer));
-			return false;
-		}
-        if (!GPSAccessPolicy.canUse(uiPlayer, type)) {
-            uiPlayer.sendTextMessage(t().get("tc.gps.playtime.required", uiPlayer)
-                    .replace("PH_REQUIRED_MINUTES", String.valueOf(GPSAccessPolicy.requiredMinutes()))
-                    .replace("PH_REMAINING_MINUTES", String.valueOf(GPSAccessPolicy.remainingMinutes(uiPlayer))));
-            return false;
-        }
-        boolean canLeaveArea = (boolean) uiPlayer.getPermissionValue("area_canleave", true);
-
-        if (!canLeaveArea) {
-            uiPlayer.sendTextMessage(t().get("tc.gps.cant.leave", uiPlayer));
-            return false;
-        }
-        int cooldownRemaining = TeleportCooldowns.remainingSeconds(uiPlayer, type);
-        if (cooldownRemaining > 0) {
-            uiPlayer.sendTextMessage(t().get("tc.gps.cooldown.active", uiPlayer)
-                    .replace("PH_SECONDS", String.valueOf(cooldownRemaining))
-                    .replace("PH_MARKER_TYPE", t().get(TeleportCooldowns.displayTypeKey(type), uiPlayer)));
+        String denial = teleportDenial(uiPlayer, pos, type);
+        if (denial != null) {
+            uiPlayer.sendTextMessage(denial);
             return false;
         }
         GPSEconomy economy = GPSEconomy.getInstance();

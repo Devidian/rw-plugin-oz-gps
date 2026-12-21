@@ -8,6 +8,7 @@ Marker access, persistence and map export. GPS owns marker records and authoriza
 ## Source and tests
 
 - [Paid marker creation](../../src/de/omegazirkel/risingworld/gps/MarkerPurchase.java) journals Wallet intent. [Recovery tests](../../src-test/de/omegazirkel/risingworld/gps/MarkerPurchaseTest.java) cover restart, failed writes and compensation.
+- [GpsMapProvider](../../src/de/omegazirkel/risingworld/gps/GpsMapProvider.java) supplies viewer-specific layers via Tools MapLayers. [Tests](../../src-test/de/omegazirkel/risingworld/gps/GpsMapProviderTest.java) check destination snapshots, pricing changes and viewport filtering.
 - [`GPSRuntime`](../../src/de/omegazirkel/risingworld/GPSRuntime.java)
 - [`MarkerLimitDisplayCount`](../../src/de/omegazirkel/risingworld/gps/ui/MarkerLimitDisplayCount.java) bounds display-only SQL counts. GPS checks creation against current storage.
 - [`GPSDatabase`](../../src/de/omegazirkel/risingworld/gps/GPSDatabase.java)
