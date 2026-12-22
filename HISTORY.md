@@ -1,10 +1,10 @@
 # History / Changelog / Commitlog
 
-## Unreleased
-- Expose all four registered GPS map switches in admin settings independently of the admin’s own access.
-- Confirm GPS travel from the map, grid and radial menu in a native Yes/No dialog with destination and price.
-- Wait for map closure before showing GPS teleport confirmation.
-- Add optional OZ Map layers for static, private, group and global markers with GPS confirmation and live access checks.
+## [0.16.0] - 2026-12-22
+
+Choose static, private, group and global markers separately on OZ Map. Select an eligible destination to travel. The map, grid and radial menu now use the same native confirmation dialog showing the destination and cost.
+
+Requires Rising World 0.9.4.5 and OZ Tools 0.42.0 or later. OZ Map is optional.
 
 ## [0.15.0] - 2026-12-18
 
